@@ -46,6 +46,26 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           sudo install -d -o "$(id -u)" -g "$(id -g)" "$GITHUB_WORKSPACE/_site/labs/wurkkos"
           node public.mjs "$GITHUB_WORKSPACE/_site/labs/wurkkos"
+      - name: Show the deployed revision in the simulator
+        env:
+          REVISION: ${{ steps.pin.outputs.revision }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          page = Path("_site/labs/wurkkos/index.html")
+          revision = os.environ["REVISION"]
+          html, count = re.subn(
+              r"(WURKKOS TS28 · MODEL v[\w.-]+)(</small>)",
+              rf'\1 · Revision <code title="{revision}">{revision[:12]}</code>\2',
+              page.read_text(),
+          )
+          if count != 1:
+              raise SystemExit("Expected one simulator model label to stamp")
+          page.write_text(html)
+          PY
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: _site
