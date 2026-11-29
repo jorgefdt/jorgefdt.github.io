@@ -1,8 +1,7 @@
-const previews = Array.from(document.querySelectorAll("[data-preview]"), link => ({
-  link,
-  image: link.querySelector("img"),
-  base: link.dataset.preview,
-  playing: false
+const previews = Array.from(document.querySelectorAll("[data-video-id]"), element => ({
+  element,
+  player: null,
+  timer: null
 }));
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 let previewFrame = 0;
@@ -16,30 +15,47 @@ function updatePreviews() {
   const candidates = [];
   if (!document.hidden && !motionPreference.matches && !navigator.connection?.saveData) {
     for (const preview of previews) {
-      const slide = preview.link.closest("li");
+      const slide = preview.element.closest("li");
       if (slide && !slide.classList.contains("uk-active")) continue;
-      const rect = preview.link.getBoundingClientRect();
+      const rect = preview.element.getBoundingClientRect();
       const width = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
       const height = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
       const ratio = width * height / (rect.width * rect.height);
       if (ratio >= 0.5) candidates.push({ preview, ratio });
     }
   }
-  candidates.sort((a, b) => b.ratio - a.ratio || b.preview.playing - a.preview.playing);
+  candidates.sort((a, b) => b.ratio - a.ratio || Number(Boolean(b.preview.player || b.preview.timer)) - Number(Boolean(a.preview.player || a.preview.timer)));
   const winners = new Set();
   const cards = new Set();
   for (const { preview } of candidates) {
-    const card = preview.link.closest(".j-project");
+    const card = preview.element.closest(".j-project");
     if (cards.has(card)) continue;
     cards.add(card);
     winners.add(preview);
     if (winners.size === 2) break;
   }
   for (const preview of previews) {
-    const playing = winners.has(preview);
-    if (playing === preview.playing) continue;
-    preview.playing = playing;
-    preview.image.src = preview.base + (playing ? ".webp" : ".jpg");
+    if (!winners.has(preview)) {
+      clearTimeout(preview.timer);
+      preview.timer = null;
+      preview.player?.remove();
+      preview.player = null;
+    } else if (!preview.player && !preview.timer) {
+      // Skip player downloads for cards that only flash past during a scroll.
+      preview.timer = setTimeout(() => {
+        preview.timer = null;
+        const id = preview.element.dataset.videoId;
+        const player = document.createElement("iframe");
+        player.title = preview.element.closest(".j-project").querySelector(".j-project-title").textContent;
+        player.allow = "autoplay; encrypted-media; picture-in-picture";
+        player.tabIndex = -1;
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.src = "https://www.youtube-nocookie.com/embed/" + id +
+          "?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=" + id;
+        preview.player = player;
+        preview.element.insertBefore(player, preview.element.querySelector("a"));
+      }, 350);
+    }
   }
 }
 
