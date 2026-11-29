@@ -24,6 +24,21 @@ jobs:
         with:
           source: .
           destination: ./_site
+      - name: Stamp the homepage footer with the public site revision
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          page = Path("_site/index.html")
+          html = page.read_text()
+          marker = "</footer>"
+          if html.count(marker) != 1:
+              raise SystemExit("Expected one footer on the homepage")
+          revision = os.environ["GITHUB_SHA"]
+          label = f'<p class="copyright">Site revision <code>{revision[:12]}</code></p>'
+          page.write_text(html.replace(marker, label + marker))
+          PY
       - name: Read Wurkkos revision
         id: pin
         run: |
