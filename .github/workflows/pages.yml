@@ -26,6 +26,7 @@ jobs:
           destination: ./_site
       - name: Stamp the homepage footer with the public site revision
         run: |
+          sudo chown "$(id -u):$(id -g)" _site/index.html
           python3 - <<'PY'
           import os
           from pathlib import Path
