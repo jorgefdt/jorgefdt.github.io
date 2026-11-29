@@ -117,3 +117,28 @@
 
 .j-source-link {
 }
+.project-video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+.uk-slideshow-items .project-video-preview {
+  height: 100%;
+}
+.j-project .project-video-preview img {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  object-fit: contain;
+}
+.project-video-preview span {
+  position: absolute;
+  bottom: .6rem;
+  right: .6rem;
+  padding: .2rem .55rem;
+  background: #111;
+  color: white;
+  border-radius: .3rem;
+}
