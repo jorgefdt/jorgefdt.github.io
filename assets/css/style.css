@@ -142,3 +142,10 @@
   color: white;
   border-radius: .3rem;
 }
+
+.j-project {
+  min-width: min(400px, 100%);
+}
+.j-project .uk-slideshow-items:not(:has(> .uk-active)) > li:first-child {
+  display: block;
+}

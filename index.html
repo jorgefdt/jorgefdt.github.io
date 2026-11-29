@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,8 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.19/dist/js/uikit.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.19/dist/js/uikit-icons.min.js" defer></script>
 
-  <script src="./projects.js"></script>
-  <script src="./assets/js/projects-loader.js" defer></script>
+  <script src="./assets/js/project-previews.js" defer></script>
 </head>
 
 <body id="top" class="dark_theme">
@@ -128,7 +130,8 @@
     </article>
     
     <!-- Keep projects container outside article to allow flexible width expansion. -->
-    <div class="j-projects-container" id="projects-container">      
+    <div class="j-projects-container" id="projects-container">
+      {% include project-cards.html %}
     </div>
 
     <article class="container">
@@ -188,49 +191,6 @@
     <ion-icon name="arrow-up"></ion-icon>
   </a>
 
-  <!-- ===== TEMPLATES ===== -->
-  <template id="project-template">
-    <div class="j-project">
-      <div class="j-project-title">UNNAMED</div>
-      <div class="j-project-desc"></div>
-      <div class="j-project-media"></div>
-    </div>
-  </template>
-
-  <template id="video-media-template">
-    <video autoplay muted loop playisinline>
-      <source src="./projects/cubes-city/RPReplay_Final1686161293.mov" class="j-source">
-    </video>
-  </template>
-
-  <template id="img-media-template">
-    <img loading="lazy" decoding="async" class="j-source">
-  </template>
-
-  <template id="carusel-media-template">
-    <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1"
-      uk-slideshow="animation: push; autoplay: true; autoplay-interval: 5000;">
-      <ul class="uk-slideshow-items"></ul>
-
-      <a class="uk-position-center-left uk-position-small uk-hidden-hover uk-slidenav-large" href="#"
-        uk-slidenav-previous uk-slideshow-item="previous"></a>
-      <a class="uk-position-center-right uk-position-small uk-hidden-hover uk-slidenav-large" href="#" uk-slidenav-next
-        uk-slideshow-item="next"></a>
-      <ul class="uk-slideshow-nav uk-dotnav  uk-flex-center uk-margin "></ul>
-    </div>
-  </template>
-
-  <template id="carusel-media-template1">
-    <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" 
-         uk-slider="autoplay: true; autoplay-interval: 5000;">
-      <ul class="uk-slider-items"></ul>
-
-      <a class="uk-position-center-left uk-position-small uk-hidden-hover uk-slidenav-large" href="#" uk-slidenav-previous uk-slider-item="previous"></a>
-      <a class="uk-position-center-right uk-position-small uk-hidden-hover uk-slidenav-large" href="#" uk-slidenav-next uk-slider-item="next"></a>
-      <ul class="uk-slider-nav uk-dotnav uk-flex-center uk-margin"></ul>                  
-    </div>
-  </template>
-          
   <script src="./assets/js/script.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>

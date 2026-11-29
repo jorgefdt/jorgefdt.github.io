@@ -1,0 +1,10 @@
+{% if media.type == 'videoIframe' %}
+  {% assign video_id = media.url | split: '/embed/' | last | split: '?' | first %}
+  <a class="project-video-preview" href="https://www.youtube.com/watch?v={{ video_id }}" data-preview="./assets/previews/{{ video_id }}"{% if media.whRatio %} style="aspect-ratio: {{ media.whRatio }}"{% endif %}>
+    <img loading="lazy" alt="" src="./assets/previews/{{ video_id }}.jpg">
+    <span>Watch full video</span>
+  </a>
+{% else %}
+  <a href="{{ media.url | escape }}"><img loading="lazy" decoding="async" src="{{ media.url | escape }}" alt="{{ project.name | escape }}"></a>
+{% endif %}
+{% if media.overlay %}<div class="uk-position-center uk-overlay uk-light">{{ media.overlay }}</div>{% endif %}

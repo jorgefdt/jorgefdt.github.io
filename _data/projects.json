@@ -1,20 +1,12 @@
-const siteConfig = {
-  projectWidth: 400,
-};
-const projects = [
+[
   {
     "name": "Balance Lab (2022-2023)",
-    "description": [
-      "Simulation and test bench designed to try different algorithms and strategies to balance physical bodies and mechanisms, including inverted pendulums, and eventually bipedal walking robots.",
-      "This lab provides tools to add disturbances, stability metrics, charts, etc. It runs on browsers, including mobile devices.",
-      "This is part of a long term project aiming to produce dynamically balanced bipedal robots.",
-      "Built using <span class=\"name\">matter-js</span>, <span class=\"name\">chart.js</span>, <span class=\"name\">Bulma</span> on <span class=\"name\">iOS</span>.",
-    ],
+    "description": "Simulation and test bench designed to try different algorithms and strategies to balance physical bodies and mechanisms, including inverted pendulums, and eventually bipedal walking robots.<br/>\nThis lab provides tools to add disturbances, stability metrics, charts, etc. It runs on browsers, including mobile devices.<br/>\nThis is part of a long term project aiming to produce dynamically balanced bipedal robots.<br/>\nBuilt using <span class=\"name\">matter-js</span>, <span class=\"name\">chart.js</span>, <span class=\"name\">Bulma</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
         "type": "image",
         "url": "./projects/balance-lab/page-pendulum-tall.jpg",
-        "whRatio": 0.58,
+        "whRatio": 0.58
       },
       {
         "type": "image",
@@ -27,74 +19,58 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/fjnPDdvWm_s?playlist=fjnPDdvWm_s&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.57,
-      },
+        "whRatio": 0.57
+      }
     ]
   },
   {
     "name": "Laser Scanner v1 (July 2023)",
-    "description": [
-      "Who does not like quickly moving lasers? :)",
-      "This project is inspired in classical galvo-based laser scanners used to drive laser shows. Instead of galvanometers, I'm using cheap, slow, and reliable stepper motors.",
-      "I'm also using IR reflectance sensors to help the homing process, and finally this is all printed using my <span class=\"name\">Prusa MK3S</span> 3d-printer and designed with <span class=\"name\">Shapr3D</span>.",
-    ],
+    "description": "Who does not like quickly moving lasers? :)<br/>\nThis project is inspired in classical galvo-based laser scanners used to drive laser shows. Instead of galvanometers, I'm using cheap, slow, and reliable stepper motors.<br/>\nI'm also using IR reflectance sensors to help the homing process, and finally this is all printed using my <span class=\"name\">Prusa MK3S</span> 3d-printer and designed with <span class=\"name\">Shapr3D</span>.",
     "media": [
       {
         "type": "image",
         "url": "./projects/laser-scanner/front.png",
-        "whRatio": 1.3,
+        "whRatio": 1.3
       },
       {
         "type": "image",
-        "url": "./projects/laser-scanner/front-w-lasers.png",
+        "url": "./projects/laser-scanner/front-w-lasers.png"
       },
       {
         "type": "image",
-        "url": "./projects/laser-scanner/mounted-proto.jpg",
-      },
+        "url": "./projects/laser-scanner/mounted-proto.jpg"
+      }
     ]
   },
   {
     "name": "Multi-press (December 2023)",
-    "description": [
-      "Many of my physical projects ended up with skewed holes.",
-      "No more skewing with my own drill-press!",
-      "Built using my <span class=\"name\">Prusa MK3S</span> 3d-printer, some v-slot profiles, a 12V motor and parts I had around. Designed using <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
-    ],
+    "description": "Many of my physical projects ended up with skewed holes.<br/>\nNo more skewing with my own drill-press!<br/>\nBuilt using my <span class=\"name\">Prusa MK3S</span> 3d-printer, some v-slot profiles, a 12V motor and parts I had around. Designed using <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
     "media": [
       {
         "type": "image",
         "url": "./projects/multi-press/v3b.jpg",
-        "whRatio": 0.8,
+        "whRatio": 0.8
       }
     ]
   },
   {
     "name": "Energency Box with metrics (August 2023)",
-    "description": [
-      "After some years without 3D printing I wanted a small project to warm up.",
-      "This box functions as a direct plu-n-play with existing power lines in my lab, ready for fast power",
-      "cut on emergencies, a configurable fuse, and load metrics.",
-      "Built using my <span class=\"name\">Prusa MK3S</span> 3d-printer and <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
-    ],
+    "description": "After some years without 3D printing I wanted a small project to warm up.<br/>\nThis box functions as a direct plu-n-play with existing power lines in my lab, ready for fast power<br/>\ncut on emergencies, a configurable fuse, and load metrics.<br/>\nBuilt using my <span class=\"name\">Prusa MK3S</span> 3d-printer and <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
     "media": [
       {
         "type": "image",
         "url": "./projects/e-box/IMG_6690.jpeg",
-        "whRatio": 1.4,
+        "whRatio": 1.4
       },
       {
         "type": "image",
-        "url": "./projects/e-box/IMG_6614.jpeg",
-      },
+        "url": "./projects/e-box/IMG_6614.jpeg"
+      }
     ]
   },
   {
     "name": "Inverted Pendulum and balancers (2021-2023)",
-    "description": [
-      "Different inverted pendulums implementations, self-balancing robot, and simulations on <span class=\"name\">Webots</span> robotic simulation framework.",
-      "This is part of a long term project aiming to produce dynamically balanced bipedal robots.",
-    ],
+    "description": "Different inverted pendulums implementations, self-balancing robot, and simulations on <span class=\"name\">Webots</span> robotic simulation framework.<br/>\nThis is part of a long term project aiming to produce dynamically balanced bipedal robots.",
     "media": [
       {
         "type": "videoIframe",
@@ -103,7 +79,7 @@ const projects = [
       {
         "type": "image",
         "url": "./projects/inverted-pendulum/IMG_1220.JPG",
-        "whRatio": 1.3,
+        "whRatio": 1.3
       },
       {
         "type": "image",
@@ -112,8 +88,8 @@ const projects = [
       {
         "type": "image",
         "url": "./projects/inverted-pendulum/IMG_6692.jpg",
-        "whRatio": 0.7,
-      },
+        "whRatio": 0.7
+      }
     ]
   },
   {
@@ -127,26 +103,23 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/JRhTse4jD-M?playlist=JRhTse4jD-M&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.50,
+        "whRatio": 0.5
       },
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/aEiKhg_Zjys?playlist=aEiKhg_Zjys&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.50,
-      },
+        "whRatio": 0.5
+      }
     ]
   },
   {
     "name": "Double-Scara Robot (2022)",
-    "description": [
-      "Pentagon/double scara robot analysis/sims and design.",
-      "Built with <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
-    ],
+    "description": "Pentagon/double scara robot analysis/sims and design.<br/>\nBuilt with <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/5lmzWd7J-Dw?playlist=5lmzWd7J-Dw&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 1.33,
+        "whRatio": 1.33
       },
       {
         "type": "image",
@@ -155,13 +128,13 @@ const projects = [
       {
         "type": "image",
         "url": "./projects/double-scara-robot/2scara-singularities.PNG",
-        "whRatio": 1.33,
+        "whRatio": 1.33
       },
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/R_AIzCTYBNs?playlist=R_AIzCTYBNs&autoplay=1&mute=1&loop=1&controls=0",
-        "overlay": "This is not my project, but an inspiration.",
-      },
+        "overlay": "This is not my project, but an inspiration."
+      }
     ]
   },
   {
@@ -191,17 +164,14 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/oKMlH6lvHQg?playlist=oKMlH6lvHQg&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.6,
+        "whRatio": 0.6
       }
     ]
   },
   {
     "name": "HAL-9001 (2020)",
-    "description": [
-        "<span class=\"name\">2001 Space Odyssey</span> 3D printed HAL-9000 replica with a voice assistant (TBD - meant to be <span class=\"name\">Mycroft AI</span>).",
-        "Original size, from the movie blueprints; eBay lens.",
-      ],
-      "media": [
+    "description": "<span class=\"name\">2001 Space Odyssey</span> 3D printed HAL-9000 replica with a voice assistant (TBD - meant to be <span class=\"name\">Mycroft AI</span>).<br/>\nOriginal size, from the movie blueprints; eBay lens.",
+    "media": [
       {
         "type": "image",
         "url": "projects/hal-9001/019C79FF-B31B-453C-BADB-888ABB228BBF.JPG"
@@ -213,7 +183,7 @@ const projects = [
       {
         "type": "image",
         "url": "projects/hal-9001/IMG_0023.png",
-        "whRatio": 1.33,
+        "whRatio": 1.33
       },
       {
         "type": "image",
@@ -226,50 +196,37 @@ const projects = [
       {
         "type": "image",
         "url": "projects/hal-9001/IMG_1278.png"
-      },
+      }
     ]
   },
   {
     "name": "3D scanner (2019)",
-    "description": [
-      "Iterations on my design and manufacturing of a room 3D scanner.",
-      "1. Ultrasound/sonar: <tt>[Arduino --(serial) --> computer</tt> (very inprecise).",
-      "2. Tri-laser/line-laser + camera: <tt>[RPi + OpenCV]</tt> (very unstable)",
-      "3. ToF sensor (VL53L1CX - tiny infrared laser): <tt>Arduino --(serial)--> computer.</tt>. Ok but low very resolution.",
-      "4. Computer running <span class=\"name\">Java</span> + <span class=\"name\">Processing</span>.",
-    ],
+    "description": "Iterations on my design and manufacturing of a room 3D scanner.<br/>\n1. Ultrasound/sonar: <tt>[Arduino --(serial) --> computer</tt> (very inprecise).<br/>\n2. Tri-laser/line-laser + camera: <tt>[RPi + OpenCV]</tt> (very unstable)<br/>\n3. ToF sensor (VL53L1CX - tiny infrared laser): <tt>Arduino --(serial)--> computer.</tt>. Ok but low very resolution.<br/>\n4. Computer running <span class=\"name\">Java</span> + <span class=\"name\">Processing</span>.",
     "media": [
       {
         "type": "image",
-        "url": "projects/3d-scanners/IMG_0904.jpg",
+        "url": "projects/3d-scanners/IMG_0904.jpg"
       },
       {
         "type": "image",
-        "url": "projects/3d-scanners/IMG_1085.JPG",
+        "url": "projects/3d-scanners/IMG_1085.JPG"
       },
       {
         "type": "image",
-        "url": "projects/3d-scanners/IMG_1396.JPG",
+        "url": "projects/3d-scanners/IMG_1396.JPG"
       },
       {
         "type": "image",
         "url": "projects/3d-scanners/IMG_2441.png",
-        "whRatio": 0.89,
+        "whRatio": 0.89
       },
       {
         "type": "image",
         "url": "projects/3d-scanners/IMG_9161.png",
-        "whRatio": 0.89,
-      },
+        "whRatio": 0.89
+      }
     ]
   },
-  // {
-  //   "name": "HCI",
-  //   "description": "Experiments in economic (processing wise) emotional expression using visuals and sounds. Sound and face gestures libraries.",
-  //   "media": [
-  //     {}
-  //   ]
-  // },
   {
     "name": "Human Eyeball (2020)",
     "description": "Prototype exploring human-like movements. <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
@@ -277,34 +234,31 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/4he5AFvR_qk?playlist=4he5AFvR_qk&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.50,
-      },
+        "whRatio": 0.5
+      }
     ]
   },
   {
     "name": "Walkers (-ongoing)",
-    "description": [
-      "Iterations toward bipedal locomotion robots. Inverted pendulum, self-balancing robot, quadruped designs, simulations on <span class=\"name\">Webots</span> robotic simulation framework.",
-      "<i>I am almost done - I just need a team of brilliant scientists and engineers, some billion dollars and a several (unbounded) of decades of full dedication.</i> 😐",
-    ],
+    "description": "Iterations toward bipedal locomotion robots. Inverted pendulum, self-balancing robot, quadruped designs, simulations on <span class=\"name\">Webots</span> robotic simulation framework.<br/>\n<i>I am almost done - I just need a team of brilliant scientists and engineers, some billion dollars and a several (unbounded) of decades of full dedication.</i> 😐",
     "media": [
       {
         "type": "image",
         "url": "projects/walkers/IMG_1122.JPG",
-        "whRatio": 1.0,
+        "whRatio": 1
       },
       {
         "type": "image",
-        "url": "projects/walkers/IMG_1394.JPG",
+        "url": "projects/walkers/IMG_1394.JPG"
       },
       {
         "type": "image",
-        "url": "projects/walkers/IMG_1395.JPG",
+        "url": "projects/walkers/IMG_1395.JPG"
       },
       {
         "type": "image",
-        "url": "projects/walkers/IMG_9941.jpg",
-      },
+        "url": "projects/walkers/IMG_9941.jpg"
+      }
     ]
   },
   {
@@ -314,8 +268,8 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/dWmqm_FYc1Q?playlist=dWmqm_FYc1Q&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.50,
-      },
+        "whRatio": 0.5
+      }
     ]
   },
   {
@@ -325,8 +279,8 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/LiMf_OiN0kY?playlist=LiMf_OiN0kY&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.50,
-      },
+        "whRatio": 0.5
+      }
     ]
   },
   {
@@ -336,13 +290,13 @@ const projects = [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/zLiw4niFeO4?playlist=zLiw4niFeO4&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.52,
+        "whRatio": 0.52
       },
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/jlzkCr1AXH0?playlist=jlzkCr1AXH0&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.52,
-      },
+        "whRatio": 0.52
+      }
     ]
   },
   {
@@ -351,69 +305,51 @@ const projects = [
     "media": [
       {
         "type": "videoIframe",
-        "url": "https://www.youtube.com/embed/t9GDNNGlqLo?playlist=t9GDNNGlqLo&autoplay=1&mute=1&loop=1&controls=0",
-      },
+        "url": "https://www.youtube.com/embed/t9GDNNGlqLo?playlist=t9GDNNGlqLo&autoplay=1&mute=1&loop=1&controls=0"
+      }
     ]
   },
   {
     "name": "Pool physics 2d & test bench (2022)",
-    "description": [
-      "Pool game dynamics, visualization, and virtual experimentation test bench (e.g., <i>'How thin should I hit a ball to displace it in an angle of 85 degrees?'</i>).",
-      "This is what an engineer does when s/he sucks at playing pool in real life."
-    ],
+    "description": "Pool game dynamics, visualization, and virtual experimentation test bench (e.g., <i>'How thin should I hit a ball to displace it in an angle of 85 degrees?'</i>).<br/>\nThis is what an engineer does when s/he sucks at playing pool in real life.",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/0PBtFqUibhg?playlist=0PBtFqUibhg&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.58,
-      },
+        "whRatio": 0.58
+      }
     ]
   },
-  // {
-  //   "name": "Image processing primitives",
-  //   "description": "Simple real-time image processing primitives.",
-  //   "media": [
-  //     {}
-  //   ]
-  // },
   {
     "name": "Wind dynamics simu (2023)",
-    "description": [
-      "Image decomposition and wind simulation. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
-      "Includes primitives to define flow fields and whirlwinds."
-    ],
+    "description": "Image decomposition and wind simulation. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.<br/>\nIncludes primitives to define flow fields and whirlwinds.",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/VnXYapCbXZ0?playlist=VnXYapCbXZ0&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.58,
-      },
+        "whRatio": 0.58
+      }
     ]
   },
   {
     "name": "2D Collisions optimization (2021)",
-    "description": [
-      "2D spatial collisions algorithms optimizations. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
-      "Experiments..., experiments..., experiments!",
-    ],
+    "description": "2D spatial collisions algorithms optimizations. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.<br/>\nExperiments..., experiments..., experiments!",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/ct6aNfJD3pY?playlist=ct6aNfJD3pY&autoplay=1&mute=1&loop=1&controls=0"
-      },
+      }
     ]
   },
   {
     "name": "Warp (2021)",
-    "description": [
-      "<i>A long time ago in a galaxy far, far away....</i>",
-    ],
+    "description": "<i>A long time ago in a galaxy far, far away....</i>",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/dh6up4FICH4?playlist=dh6up4FICH4&autoplay=1&mute=1&loop=1&controls=0",
-        "whRatio": 0.58,
-      },
+        "whRatio": 0.58
+      }
     ]
   }
-];
+]
