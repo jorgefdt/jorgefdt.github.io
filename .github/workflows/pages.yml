@@ -44,6 +44,7 @@ jobs:
         working-directory: _private/wurkkos/build
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
+          sudo install -d -o "$(id -u)" -g "$(id -g)" "$GITHUB_WORKSPACE/_site/labs/wurkkos"
           node public.mjs "$GITHUB_WORKSPACE/_site/labs/wurkkos"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
