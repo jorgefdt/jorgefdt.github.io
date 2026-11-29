@@ -22,10 +22,26 @@ window.addEventListener("scroll", function () {
  */
 const navToggleBtn = document.querySelector("[data-nav-toggle-btn]");
 const navbar = document.querySelector("[data-navbar]");
-navToggleBtn.addEventListener("click", function () {
-  elemToggleFunc(navToggleBtn);
-  elemToggleFunc(navbar);
-  elemToggleFunc(document.body);
+function setMenuOpen(open) {
+  navToggleBtn.setAttribute("aria-expanded", String(open));
+  for (const element of [navToggleBtn, navbar, document.body]) {
+    element.classList.toggle("active", open);
+  }
+}
+navToggleBtn.addEventListener("click", () => {
+  setMenuOpen(navToggleBtn.getAttribute("aria-expanded") !== "true");
+});
+navbar.addEventListener("click", event => {
+  if (event.target.closest("a[href]")) setMenuOpen(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navbar.classList.contains("active")) {
+    setMenuOpen(false);
+    navToggleBtn.focus();
+  }
+});
+matchMedia("(min-width: 992px)").addEventListener("change", event => {
+  if (event.matches) setMenuOpen(false);
 });
 /**
  * skills toggle
