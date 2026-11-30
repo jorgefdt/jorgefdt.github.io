@@ -1,7 +1,12 @@
 [
   {
+    "name": "Robotics Workbench — balancing a footless biped",
+    "description": "I built a browser-based 2D simulator to test how a biped balances on the tips of its legs. Starting with both tips on the ground, the controller shifts the load onto one leg so the other can lift clear. I check the contact forces, clearance, and body tilt to see whether the transfer worked.<br/>\nIn simulation, I’ve tested single-leg support and transferring support between legs. The next challenge is repeating that exchange reliably. Walking is the longer-term goal.",
+    "media": []
+  },
+  {
     "name": "Balance Lab (2022-2023)",
-    "description": "Simulation and test bench designed to try different algorithms and strategies to balance physical bodies and mechanisms, including inverted pendulums, and eventually bipedal walking robots.<br/>\nThis lab provides tools to add disturbances, stability metrics, charts, etc. It runs on browsers, including mobile devices.<br/>\nThis is part of a long term project aiming to produce dynamically balanced bipedal robots.<br/>\nBuilt using <span class=\"name\">matter-js</span>, <span class=\"name\">chart.js</span>, <span class=\"name\">Bulma</span> on <span class=\"name\">iOS</span>.",
+    "description": "Before the biped workbench, I built this browser-based test bench to compare balance controllers. I can disturb an inverted pendulum and use the charts to see how it responds. The gallery shows the pendulum, ramp, and leg experiments.<br/>\nI built it on iOS using Matter.js for physics, Chart.js for plots, and Bulma for the interface.",
     "media": [
       {
         "type": "image",
