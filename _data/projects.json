@@ -143,8 +143,8 @@
     ]
   },
   {
-    "name": "Hand Tracking and Stereo Vision Experiments",
-    "description": "I experimented with LEAP, MIO, and the OpenCV AI Kit to explore different ways of sensing human movement. This collection brings together device experiments and early alpha testing, from hand tracking to stereoscopic vision.",
+    "name": "Exploring Hand Tracking and Stereo Vision",
+    "description": "I started experimenting with LEAP, MIO, and the OpenCV AI Kit to learn more about hand tracking and stereo vision. I set the project aside while I was still exploring the devices.",
     "media": [
       {
         "type": "image",
