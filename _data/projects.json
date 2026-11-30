@@ -206,7 +206,7 @@
   },
   {
     "name": "Room Scanner — three sensing approaches · 2019",
-    "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. A line laser and camera on a Raspberry Pi proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on the computer to visualize the measurements.",
+    "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. The idea for my three-laser design came from the three-dot sight on the shoulder-mounted weapon in <i>Predator</i>. I paired a line laser with a camera on a Raspberry Pi, but the readings proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on the computer to visualize the measurements.",
     "media": [
       {
         "type": "image",
