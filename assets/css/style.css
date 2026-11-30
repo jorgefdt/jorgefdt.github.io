@@ -40,8 +40,15 @@
   scroll-margin-top: 96px;
 }
 .project-group > h3 {
-  margin: 0 0 16px;
-  color: var(--color-primary);
+  margin: 0 0 20px;
+  color: #9dc4ff;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.light_theme .project-group > h3 {
+  color: #254e89;
 }
 .j-projects-container {
   display: grid;
