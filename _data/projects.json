@@ -1,12 +1,12 @@
 [
   {
     "name": "Robotics Workbench — balancing a footless biped",
-    "description": "I built a browser-based 2D simulator to test how a biped balances on the tips of its legs. Starting with both tips on the ground, the controller shifts the load onto one leg so the other can lift clear. I check the contact forces, clearance, and body tilt to see whether the transfer worked.<br/>\nIn simulation, I’ve tested single-leg support and transferring support between legs. The next challenge is repeating that exchange reliably. Walking is the longer-term goal.",
+    "description": "How does a robot stand on one leg when that leg ends in a point? I built a 2D simulator to work through that problem. The robot starts with both leg tips on the ground, shifts its weight, and lifts one clear. I measure the load on each leg, the clearance under the raised tip, and the tilt of the body. I’ve tested single-leg support and transfers between legs. Repeating that exchange reliably is the next step toward walking.",
     "media": []
   },
   {
-    "name": "Balance Lab (2022-2023)",
-    "description": "Before the biped workbench, I built this browser-based test bench to compare balance controllers. I can disturb an inverted pendulum and use the charts to see how it responds. The gallery shows the pendulum, ramp, and leg experiments.<br/>\nI built it on iOS using Matter.js for physics, Chart.js for plots, and Bulma for the interface.",
+    "name": "Balance Lab — experiments in feedback control · 2022–2023",
+    "description": "Before working on the biped, I wanted a place to give a controller a push and see how it responded. I built a browser-based test bench where I can disturb an inverted pendulum and plot what happens afterward. The gallery shows three of my experiments: a pendulum, a ramp, and a leg mechanism. I built the lab on iOS using Matter.js, Chart.js, and Bulma.",
     "media": [
       {
         "type": "image",
@@ -29,8 +29,8 @@
     ]
   },
   {
-    "name": "Laser Scanner v1 (July 2023)",
-    "description": "Who does not like quickly moving lasers? :)<br/>\nThis project is inspired in classical galvo-based laser scanners used to drive laser shows. Instead of galvanometers, I'm using cheap, slow, and reliable stepper motors.<br/>\nI'm also using IR reflectance sensors to help the homing process, and finally this is all printed using my <span class=\"name\">Prusa MK3S</span> 3d-printer and designed with <span class=\"name\">Shapr3D</span>.",
+    "name": "Laser Scanner v1 · July 2023",
+    "description": "Laser shows got me interested in how you steer a beam. For my first scanner, I chose inexpensive stepper motors. They’re slower than the galvanometers used in light shows, but they gave me a practical way to build and test the mechanism. Infrared reflectance sensors help it find its home position. I designed the mounts in Shapr3D and printed them on my Prusa MK3S.",
     "media": [
       {
         "type": "image",
@@ -48,8 +48,8 @@
     ]
   },
   {
-    "name": "Multi-press (December 2023)",
-    "description": "Many of my physical projects ended up with skewed holes.<br/>\nNo more skewing with my own drill-press!<br/>\nBuilt using my <span class=\"name\">Prusa MK3S</span> 3d-printer, some v-slot profiles, a 12V motor and parts I had around. Designed using <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
+    "name": "Workshop Drill Press · December 2023",
+    "description": "I kept drilling holes that came out straight on one side and somewhere else on the other. So I built a small drill press from V-slot profiles, a 12 V motor, and parts I already had in the lab. I designed the printed pieces in Shapr3D and made them on my Prusa MK3S.",
     "media": [
       {
         "type": "image",
@@ -59,8 +59,8 @@
     ]
   },
   {
-    "name": "Energency Box with metrics (August 2023)",
-    "description": "After some years without 3D printing I wanted a small project to warm up.<br/>\nThis box functions as a direct plu-n-play with existing power lines in my lab, ready for fast power<br/>\ncut on emergencies, a configurable fuse, and load metrics.<br/>\nBuilt using my <span class=\"name\">Prusa MK3S</span> 3d-printer and <span class=\"name\">Shapr3D</span>, as 3D modeling tool.",
+    "name": "Lab Power Box — cutoff and load monitoring · August 2023",
+    "description": "After a few years away from 3D printing, I picked a project I’d actually use at the bench. This box plugs into my existing lab power lines and puts three things within reach: a quick power cutoff, a configurable fuse, and a readout of the connected load. I designed the enclosure in Shapr3D and printed it on my Prusa MK3S.",
     "media": [
       {
         "type": "image",
@@ -74,8 +74,8 @@
     ]
   },
   {
-    "name": "Inverted Pendulum and balancers (2021-2023)",
-    "description": "Different inverted pendulums implementations, self-balancing robot, and simulations on <span class=\"name\">Webots</span> robotic simulation framework.<br/>\nThis is part of a long term project aiming to produce dynamically balanced bipedal robots.",
+    "name": "Inverted Pendulums and Self-Balancing Robots · 2021–2023",
+    "description": "An inverted pendulum gave me a way to study one piece of the walking problem: keeping an unstable body upright. I explored several pendulum implementations, worked on a self-balancing robot, and used Webots to study balance in simulation. These are the hardware and simulation experiments behind my later balance work.",
     "media": [
       {
         "type": "videoIframe",
@@ -98,8 +98,8 @@
     ]
   },
   {
-    "name": "Perlin Noise Fields (2022)",
-    "description": "Random fields simulations based on Perlin noise. 3D graphics on <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
+    "name": "Perlin Noise Fields · 2022",
+    "description": "Random values sampled independently can look like static. With Perlin noise, nearby samples are related, so a field can vary smoothly across space. I used p5.js on iOS to turn those fields into 3D visualizations. Watch how much structure comes from the relationship between neighbouring samples.",
     "media": [
       {
         "type": "videoIframe",
@@ -118,8 +118,8 @@
     ]
   },
   {
-    "name": "Double-Scara Robot (2022)",
-    "description": "Pentagon/double scara robot analysis/sims and design.<br/>\nBuilt with <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
+    "name": "Double-SCARA Robot — five-bar linkage · 2022",
+    "description": "Two arms meet at one endpoint. Where can that point reach, and what happens when the links line up? I studied the geometry and singular configurations of this five-bar mechanism, then simulated the design in Java and Processing on iOS. The gallery includes my analysis and design work, plus a separately labelled video of a robot that inspired it.",
     "media": [
       {
         "type": "videoIframe",
@@ -143,8 +143,8 @@
     ]
   },
   {
-    "name": "Sensors/hand tracking/stereoscopic vision experiments",
-    "description": "Sensor devices experimentation and alpha testing (<span class=\"name\">LEAP</span>, <span class=\"name\">MIO</span>, <span class=\"name\">OpenCV</span> AI Kit).",
+    "name": "Hand Tracking and Stereo Vision Experiments",
+    "description": "I experimented with LEAP, MIO, and the OpenCV AI Kit to explore different ways of sensing human movement. This collection brings together device experiments and early alpha testing, from hand tracking to stereoscopic vision.",
     "media": [
       {
         "type": "image",
@@ -153,8 +153,8 @@
     ]
   },
   {
-    "name": "Tooling",
-    "description": "My To-do textual notation (<span class=\"name\">Markdown</span>) rendered to <span class=\"name\">Trello</span>-like UI. <span class=\"name\">Java</span> server + plain <span class=\"name\">HTML</span>/<span class=\"name\">CSS</span>/<span class=\"name\">JavaScript</span>.",
+    "name": "A Task Board Written in Markdown",
+    "description": "I like writing tasks as plain text and reading them as a board. I designed a small Markdown notation for my to-do lists and built a tool that renders them in a Trello-like layout. A Java server handles the text, and the interface uses plain HTML, CSS, and JavaScript.",
     "media": [
       {
         "type": "image",
@@ -163,8 +163,8 @@
     ]
   },
   {
-    "name": "Cubes-City (2022)",
-    "description": "Interesting optimization algorithm visualization. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
+    "name": "Cubes City — a packing algorithm you can watch · 2022",
+    "description": "What looks like a little city starts as a rectangle-placement problem. The algorithm chooses a footprint, picks a horizontal or vertical direction, and searches along that line for room to place it. Render the footprints as blocks and you can watch the layout take shape one building at a time. I built it in p5.js on iOS.",
     "media": [
       {
         "type": "videoIframe",
@@ -174,8 +174,8 @@
     ]
   },
   {
-    "name": "HAL-9001 (2020)",
-    "description": "<span class=\"name\">2001 Space Odyssey</span> 3D printed HAL-9000 replica with a voice assistant (TBD - meant to be <span class=\"name\">Mycroft AI</span>).<br/>\nOriginal size, from the movie blueprints; eBay lens.",
+    "name": "HAL-9001 — a full-size HAL replica · 2020",
+    "description": "I built a full-size replica of HAL’s camera panel from <i>2001: A Space Odyssey</i>, working from the movie blueprints. I 3D-printed the housing and found the lens on eBay. The enclosure is built. Giving HAL a voice was the planned next stage, using Mycroft AI.",
     "media": [
       {
         "type": "image",
@@ -205,8 +205,8 @@
     ]
   },
   {
-    "name": "3D scanner (2019)",
-    "description": "Iterations on my design and manufacturing of a room 3D scanner.<br/>\n1. Ultrasound/sonar: <tt>[Arduino --(serial) --> computer</tt> (very inprecise).<br/>\n2. Tri-laser/line-laser + camera: <tt>[RPi + OpenCV]</tt> (very unstable)<br/>\n3. ToF sensor (VL53L1CX - tiny infrared laser): <tt>Arduino --(serial)--> computer.</tt>. Ok but low very resolution.<br/>\n4. Computer running <span class=\"name\">Java</span> + <span class=\"name\">Processing</span>.",
+    "name": "Room Scanner — three sensing approaches · 2019",
+    "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. A line laser and camera on a Raspberry Pi proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used Java and Processing on the computer to visualize the measurements.",
     "media": [
       {
         "type": "image",
@@ -233,8 +233,8 @@
     ]
   },
   {
-    "name": "Human Eyeball (2020)",
-    "description": "Prototype exploring human-like movements. <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
+    "name": "Animating a Human Eye · 2020",
+    "description": "What makes an animated eye look like it’s looking <i>at</i> something? I built this small Java and Processing prototype on iOS to experiment with human-like eye movement. In the clip, watch the motion itself: the interesting part is how the eye gets from one gaze direction to the next.",
     "media": [
       {
         "type": "videoIframe",
@@ -244,8 +244,8 @@
     ]
   },
   {
-    "name": "Walkers (-ongoing)",
-    "description": "Iterations toward bipedal locomotion robots. Inverted pendulum, self-balancing robot, quadruped designs, simulations on <span class=\"name\">Webots</span> robotic simulation framework.<br/>\n<i>I am almost done - I just need a team of brilliant scientists and engineers, some billion dollars and a several (unbounded) of decades of full dedication.</i> 😐",
+    "name": "Walkers — early legged robot designs",
+    "description": "This is my sketchbook for the walking problem. It includes biped and quadruped designs, balance experiments, and Webots simulations from different stages of the work. The mechanism changed from one iteration to the next. The question stayed the same: how do I move a support leg without losing the robot?<br/><i>Almost done. I just need a few billion dollars and an unbounded number of decades.</i> 😐",
     "media": [
       {
         "type": "image",
@@ -267,8 +267,8 @@
     ]
   },
   {
-    "name": "IMU (2020)",
-    "description": "IMU (Inertial Measuring Unit) Experiments on mobile device. <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>.",
+    "name": "Motion Sensing with a Phone IMU · 2020",
+    "description": "The motion sensor for this experiment was already in my pocket. I used Java and Processing on iOS to explore the readings from a mobile device’s inertial measurement unit as I moved the device around.",
     "media": [
       {
         "type": "videoIframe",
@@ -278,8 +278,8 @@
     ]
   },
   {
-    "name": "Physics engine 2D",
-    "description": "My own 2D physics engine implementation and demo using <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
+    "name": "My 2D Physics Engine",
+    "description": "I wrote a small 2D physics engine and used p5.js on iOS to show it running. This was my chance to work on the simulation itself. In Balance Lab, by comparison, I used an existing engine so I could concentrate on the controller.",
     "media": [
       {
         "type": "videoIframe",
@@ -289,8 +289,8 @@
     ]
   },
   {
-    "name": "Boids + predators simu (2021)",
-    "description": "Classical <a href=\"https://en.m.wikipedia.org/wiki/Boids\">Boids</a> simulation of emergent behaviour, extended with predators and short range void visual perception. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
+    "name": "Boids with Predators and Limited Perception · 2021",
+    "description": "A flock can move as a group even though each individual follows local rules. I started with the classic <a href=\"https://en.m.wikipedia.org/wiki/Boids\">Boids</a> simulation, added predators, and experimented with limits on what each agent could perceive nearby. Watch what happens to the shape of the flock as a predator approaches. Built in p5.js on iOS.",
     "media": [
       {
         "type": "videoIframe",
@@ -305,8 +305,8 @@
     ]
   },
   {
-    "name": "FFT sound analysis visualization (2019)",
-    "description": "Sound processing, FFT, frequency filtering, and visualization. <span class=\"name\">Java</span> + <span class=\"name\">Processing</span> framework.",
+    "name": "Seeing Sound with the FFT · 2019",
+    "description": "A waveform shows how a signal changes over time. A frequency spectrum lets me look at which frequencies make up that sound. I built this Java and Processing experiment to compute the spectrum with a fast Fourier transform, filter the signal, and visualize the result.",
     "media": [
       {
         "type": "videoIframe",
@@ -315,8 +315,8 @@
     ]
   },
   {
-    "name": "Pool physics 2d & test bench (2022)",
-    "description": "Pool game dynamics, visualization, and virtual experimentation test bench (e.g., <i>'How thin should I hit a ball to displace it in an angle of 85 degrees?'</i>).<br/>\nThis is what an engineer does when s/he sucks at playing pool in real life.",
+    "name": "Pool Physics — how thin is an 85° cut? · 2022",
+    "description": "How thin do I have to hit an object ball to send it off at 85 degrees? I built a 2D pool test bench so I could vary the shot and watch what happened. This is what an engineer does when his pool game needs work.",
     "media": [
       {
         "type": "videoIframe",
@@ -326,8 +326,8 @@
     ]
   },
   {
-    "name": "Wind dynamics simu (2023)",
-    "description": "Image decomposition and wind simulation. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.<br/>\nIncludes primitives to define flow fields and whirlwinds.",
+    "name": "Wind Fields and Whirlwinds · 2023",
+    "description": "I break an image into pieces and let a simulated wind field carry them. I built primitives for defining flow fields and whirlwinds, then used the image fragments to make the motion visible. Watch a group of nearby pieces as they enter a swirl. Built in p5.js on iOS.",
     "media": [
       {
         "type": "videoIframe",
@@ -337,8 +337,8 @@
     ]
   },
   {
-    "name": "2D Collisions optimization (2021)",
-    "description": "2D spatial collisions algorithms optimizations. <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.<br/>\nExperiments..., experiments..., experiments!",
+    "name": "Making 2D Collision Detection Faster · 2021",
+    "description": "As a scene fills with objects, which pairs are worth testing for a collision? I used p5.js on iOS to experiment with spatial collision-detection algorithms and ways to cut down the search.",
     "media": [
       {
         "type": "videoIframe",
@@ -347,8 +347,8 @@
     ]
   },
   {
-    "name": "Warp (2021)",
-    "description": "<i>A long time ago in a galaxy far, far away....</i>",
+    "name": "Warp · 2021",
+    "description": "<i>A long time ago in a galaxy far, far away…</i>",
     "media": [
       {
         "type": "videoIframe",
