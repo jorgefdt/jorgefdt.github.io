@@ -278,8 +278,8 @@
     ]
   },
   {
-    "name": "My 2D Physics Engine",
-    "description": "I wrote a small 2D physics engine and used p5.js on iOS to show it running. This was my chance to work on the simulation itself. In Balance Lab, by comparison, I used an existing engine so I could concentrate on the controller.",
+    "name": "My 2D Physics Engine — discovering rotation",
+    "description": "I built a 2D physics engine in p5.js on iOS because I wanted to discover for myself how a physics library works. My favourite moment came when I connected simulated atoms with springs to make a composite body. I’d never given the body an angular velocity or written a rule to make it rotate. Then I watched it turn. The rotation emerged from the motion of the individual atoms.",
     "media": [
       {
         "type": "videoIframe",
