@@ -2,10 +2,11 @@
   {
     "name": "Robotics Workbench — balancing a footless biped",
     "description": "How does a robot stand on one leg when that leg ends in a point? I built a 2D simulator to work through that problem. The robot starts with both leg tips on the ground, shifts its weight, and lifts one clear. I measure the load on each leg, the clearance under the raised tip, and the tilt of the body. I’ve tested single-leg support and transfers between legs. Repeating that exchange reliably is the next step toward walking.",
-    "media": []
+    "media": [],
+    "category": "Robotics & sensing"
   },
   {
-    "name": "Balance Lab — experiments in feedback control · 2022–2023",
+    "name": "Balance Lab — experiments in feedback control",
     "description": "Before working on the biped, I wanted a place to give a controller a push and see how it responded. I built a browser-based test bench where I can disturb an inverted pendulum and plot what happens afterward. The gallery shows three of my experiments: a pendulum, a ramp, and a leg mechanism. I built the lab on <span class=\"name\">iOS</span> using <span class=\"name\">Matter.js</span>, <span class=\"name\">Chart.js</span>, and <span class=\"name\">Bulma</span>.",
     "media": [
       {
@@ -26,10 +27,12 @@
         "url": "https://www.youtube.com/embed/fjnPDdvWm_s?playlist=fjnPDdvWm_s&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.57
       }
-    ]
+    ],
+    "category": "Robotics & sensing",
+    "date": "2022–2023"
   },
   {
-    "name": "Laser Scanner v1 · July 2023",
+    "name": "Laser Scanner v1",
     "description": "Laser shows got me interested in how you steer a beam. For my first scanner, I chose inexpensive stepper motors. They’re slower than the galvanometers used in light shows, but they gave me a practical way to build and test the mechanism. Infrared reflectance sensors help it find its home position. I designed the mounts in <span class=\"name\">Shapr3D</span> and printed them on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
@@ -45,10 +48,12 @@
         "type": "image",
         "url": "./projects/laser-scanner/mounted-proto.jpg"
       }
-    ]
+    ],
+    "category": "Workshop & tools",
+    "date": "July 2023"
   },
   {
-    "name": "Workshop Drill Press · December 2023",
+    "name": "Workshop Drill Press",
     "description": "I kept drilling holes that came out straight on one side and somewhere else on the other. So I built a small drill press from V-slot profiles, a 12 V motor, and parts I already had in the lab. I designed the printed pieces in <span class=\"name\">Shapr3D</span> and made them on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
@@ -56,10 +61,12 @@
         "url": "./projects/multi-press/v3b.jpg",
         "whRatio": 0.8
       }
-    ]
+    ],
+    "category": "Workshop & tools",
+    "date": "December 2023"
   },
   {
-    "name": "Lab Power Box — cutoff and load monitoring · August 2023",
+    "name": "Lab Power Box — cutoff and load monitoring",
     "description": "After a few years away from 3D printing, I picked a project I’d actually use at the bench. This box plugs into my existing lab power lines and puts three things within reach: a quick power cutoff, a configurable fuse, and a readout of the connected load. I designed the enclosure in <span class=\"name\">Shapr3D</span> and printed it on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
@@ -71,10 +78,12 @@
         "type": "image",
         "url": "./projects/e-box/IMG_6614.jpeg"
       }
-    ]
+    ],
+    "category": "Workshop & tools",
+    "date": "August 2023"
   },
   {
-    "name": "Inverted Pendulums and Self-Balancing Robots · 2021–2023",
+    "name": "Inverted Pendulums and Self-Balancing Robots",
     "description": "An inverted pendulum gave me a way to study one piece of the walking problem: keeping an unstable body upright. I explored several pendulum implementations, worked on a self-balancing robot, and used <span class=\"name\">Webots</span> to study balance in simulation. These are the hardware and simulation experiments behind my later balance work.",
     "media": [
       {
@@ -95,10 +104,12 @@
         "url": "./projects/inverted-pendulum/IMG_6692.jpg",
         "whRatio": 0.7
       }
-    ]
+    ],
+    "category": "Robotics & sensing",
+    "date": "2021–2023"
   },
   {
-    "name": "Perlin Noise Fields · 2022",
+    "name": "Perlin Noise Fields",
     "description": "Random values sampled independently can look like static. With Perlin noise, nearby samples are related, so a field can vary smoothly across space. I used <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span> to turn those fields into 3D visualizations. Watch how much structure comes from the relationship between neighbouring samples.",
     "media": [
       {
@@ -115,10 +126,12 @@
         "url": "https://www.youtube.com/embed/aEiKhg_Zjys?playlist=aEiKhg_Zjys&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.5
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2022"
   },
   {
-    "name": "Double-SCARA Robot — five-bar linkage · 2022",
+    "name": "Double-SCARA Robot — five-bar linkage",
     "description": "Two arms meet at one endpoint. Where can that point reach, and what happens when the links line up? I studied the geometry and singular configurations of this five-bar mechanism, then simulated the design in <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>. The gallery includes my analysis and design work, plus a separately labelled video of a robot that inspired it.",
     "media": [
       {
@@ -140,7 +153,9 @@
         "url": "https://www.youtube.com/embed/R_AIzCTYBNs?playlist=R_AIzCTYBNs&autoplay=1&mute=1&loop=1&controls=0",
         "overlay": "This is not my project, but an inspiration."
       }
-    ]
+    ],
+    "category": "Robotics & sensing",
+    "date": "2022"
   },
   {
     "name": "Exploring Hand Tracking and Stereo Vision",
@@ -150,7 +165,8 @@
         "type": "image",
         "url": "projects/sensors-and-tracking/sensor-devices-screen.png"
       }
-    ]
+    ],
+    "category": "Robotics & sensing"
   },
   {
     "name": "A Task Board Written in Markdown",
@@ -160,10 +176,11 @@
         "type": "image",
         "url": "projects/tooling/tooling.png"
       }
-    ]
+    ],
+    "category": "Workshop & tools"
   },
   {
-    "name": "Cubes City — a packing algorithm you can watch · 2022",
+    "name": "Cubes City — a packing algorithm you can watch",
     "description": "What looks like a little city starts as a rectangle-placement problem. The algorithm chooses a footprint, picks a horizontal or vertical direction, and searches along that line for room to place it. Render the footprints as blocks and you can watch the layout take shape one building at a time. I built it in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
@@ -171,10 +188,12 @@
         "url": "https://www.youtube.com/embed/oKMlH6lvHQg?playlist=oKMlH6lvHQg&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.6
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2022"
   },
   {
-    "name": "HAL-9001 — a full-size HAL replica · 2020",
+    "name": "HAL-9001 — a full-size HAL replica",
     "description": "I built a full-size replica of HAL’s camera panel from <i><span class=\"name\">2001: A Space Odyssey</span></i>, working from the movie blueprints. I 3D-printed the housing and found the lens on eBay. The enclosure is built. Giving HAL a voice was the planned next stage, using <span class=\"name\">Mycroft AI</span>.",
     "media": [
       {
@@ -202,10 +221,12 @@
         "type": "image",
         "url": "projects/hal-9001/IMG_1278.png"
       }
-    ]
+    ],
+    "category": "Workshop & tools",
+    "date": "2020"
   },
   {
-    "name": "Room Scanner — three sensing approaches · 2019",
+    "name": "Room Scanner — three sensing approaches",
     "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. The idea for my three-laser design came from the three-dot sight on the shoulder-mounted weapon in <i>Predator</i>. I paired a line laser with a camera on a Raspberry Pi, but the readings proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on the computer to visualize the measurements.",
     "media": [
       {
@@ -230,10 +251,12 @@
         "url": "projects/3d-scanners/IMG_9161.png",
         "whRatio": 0.89
       }
-    ]
+    ],
+    "category": "Robotics & sensing",
+    "date": "2019"
   },
   {
-    "name": "Animating a Human Eye · 2020",
+    "name": "Animating a Human Eye",
     "description": "What makes an animated eye look like it’s looking <i>at</i> something? I built this small <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> prototype on <span class=\"name\">iOS</span> to experiment with human-like eye movement. In the clip, watch the motion itself: the interesting part is how the eye gets from one gaze direction to the next.",
     "media": [
       {
@@ -241,7 +264,9 @@
         "url": "https://www.youtube.com/embed/4he5AFvR_qk?playlist=4he5AFvR_qk&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.5
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2020"
   },
   {
     "name": "Walkers — early legged robot designs",
@@ -264,10 +289,11 @@
         "type": "image",
         "url": "projects/walkers/IMG_9941.jpg"
       }
-    ]
+    ],
+    "category": "Robotics & sensing"
   },
   {
-    "name": "Phone IMU — visualizing motion data · 2020",
+    "name": "Phone IMU — visualizing motion data",
     "description": "I built an animated display in <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span> to explore how much motion data I could show at a glance. As I moved the phone, I could watch several sensor readings change together.",
     "media": [
       {
@@ -275,7 +301,9 @@
         "url": "https://www.youtube.com/embed/dWmqm_FYc1Q?playlist=dWmqm_FYc1Q&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.5
       }
-    ]
+    ],
+    "category": "Robotics & sensing",
+    "date": "2020"
   },
   {
     "name": "My 2D Physics Engine — discovering rotation",
@@ -286,10 +314,11 @@
         "url": "https://www.youtube.com/embed/LiMf_OiN0kY?playlist=LiMf_OiN0kY&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.5
       }
-    ]
+    ],
+    "category": "Simulation & graphics"
   },
   {
-    "name": "Boids with Predators and Limited Perception · 2021",
+    "name": "Boids with Predators and Limited Perception",
     "description": "A flock can move as a group even though each individual follows local rules. I started with the classic <a href=\"https://en.m.wikipedia.org/wiki/Boids\">Boids</a> simulation, added predators, and experimented with limits on what each agent could perceive nearby. Watch what happens to the shape of the flock as a predator approaches. Built in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
@@ -302,20 +331,24 @@
         "url": "https://www.youtube.com/embed/jlzkCr1AXH0?playlist=jlzkCr1AXH0&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.52
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2021"
   },
   {
-    "name": "Seeing Sound with the FFT · 2019",
+    "name": "Seeing Sound with the FFT",
     "description": "A waveform shows how a signal changes over time. A frequency spectrum lets me look at which frequencies make up that sound. I built this <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> experiment to compute the spectrum with a fast Fourier transform, filter the signal, and visualize the result.",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/t9GDNNGlqLo?playlist=t9GDNNGlqLo&autoplay=1&mute=1&loop=1&controls=0"
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2019"
   },
   {
-    "name": "Pool Physics — how thin is an 85° cut? · 2022",
+    "name": "Pool Physics — how thin is an 85° cut?",
     "description": "How thin do I have to hit an object ball to send it off at 85 degrees? I built a 2D pool test bench so I could vary the shot and watch what happened. This is what an engineer does when his pool game needs work.",
     "media": [
       {
@@ -323,10 +356,12 @@
         "url": "https://www.youtube.com/embed/0PBtFqUibhg?playlist=0PBtFqUibhg&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.58
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2022"
   },
   {
-    "name": "Wind Fields and Whirlwinds · 2023",
+    "name": "Wind Fields and Whirlwinds",
     "description": "I break an image into pieces and let a simulated wind field carry them. I built primitives for defining flow fields and whirlwinds, then used the image fragments to make the motion visible. Watch a group of nearby pieces as they enter a swirl. Built in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
@@ -334,20 +369,24 @@
         "url": "https://www.youtube.com/embed/VnXYapCbXZ0?playlist=VnXYapCbXZ0&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.58
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2023"
   },
   {
-    "name": "2D Collision Detection Experiments · 2021",
+    "name": "2D Collision Detection Experiments",
     "description": "As a scene fills with objects, which pairs are worth checking for a collision? I used <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span> to explore ways to narrow that search.",
     "media": [
       {
         "type": "videoIframe",
         "url": "https://www.youtube.com/embed/ct6aNfJD3pY?playlist=ct6aNfJD3pY&autoplay=1&mute=1&loop=1&controls=0"
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2021"
   },
   {
-    "name": "Warp · 2021",
+    "name": "Warp",
     "description": "I wanted to recreate the view from a Star Wars cockpit as the ship jumps to lightspeed. This is my best guess at how to make the stars stretch into streaks.",
     "media": [
       {
@@ -355,6 +394,8 @@
         "url": "https://www.youtube.com/embed/dh6up4FICH4?playlist=dh6up4FICH4&autoplay=1&mute=1&loop=1&controls=0",
         "whRatio": 0.58
       }
-    ]
+    ],
+    "category": "Simulation & graphics",
+    "date": "2021"
   }
 ]

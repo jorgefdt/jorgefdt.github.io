@@ -11,7 +11,7 @@ layout: null
   <title>Jorge - personal portfolio</title>
   <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/style-old.css">
-  <link rel="stylesheet" href="./assets/css/style.css?players=1">
+  <link rel="stylesheet" href="./assets/css/style.css?intro=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -62,9 +62,9 @@ layout: null
   <main>
     <article class="container">
       <section class="my-face-header" id="home">
-        <img style="border-radius:50%; max-width: 50vw; align-items: center;"
-          src="./assets/images/jorge-and-hal-2-600x600.png" class="w-100">
-        <h2 class="h2" style="text-align: center; margin-top: 30px;">I (try to) Code Beautiful Engineering</h2>
+        <img src="./assets/images/jorge-and-hal-2-600x600.png" alt="Jorge with his HAL replica" width="112" height="112">
+        <h2 class="h2">I (try to) Code Beautiful Engineering</h2>
+        <p id="about" class="section-text">I’m Jorge, a software engineer. I build robots, write physics simulations, and make tools for my workshop.</p>
       </section>
 
       <!--
@@ -107,30 +107,28 @@ layout: null
       </section>
       -->
 
-      <section class="about" id="about">
-        <div class="about-content section-content">
-          <h2 class="h3 section-title">About me</h2>
-          <p class="section-text">
-            Hi! I’m Jorge, and I am a software engineer passionate about technology, coding, and innovation.
-            I am particularly interested in simulations, computer graphics, 3D space/computer vision/image processing,
-            and robotics.
-          </p>
-        </div>
-      </section>
-
       <section id="projects">
         <h2 class="h3 section-title">Projects</h2>
-        <p class="section-text">
-          My current robotics project starts with a question: how does a biped shift its weight
-          onto one leg and stay upright? Below it are the balance experiments, machines, and
-          simulations I built along the way.
-        </p>
+        {% assign categories = "Robotics & sensing|Simulation & graphics|Workshop & tools" | split: "|" %}
+        <nav class="project-jumps" aria-label="Project categories">
+          {% for category in categories %}
+            <a href="#{{ category | slugify }}">{{ category | escape }}</a>
+          {% endfor %}
+        </nav>
       </section>
     </article>
     
     <!-- Keep projects container outside article to allow flexible width expansion. -->
-    <div class="j-projects-container" id="projects-container">
-      {% include project-cards.html %}
+    <div id="projects-container">
+      {% for category in categories %}
+        <section class="project-group" id="{{ category | slugify }}">
+          <h3>{{ category | escape }}</h3>
+          <div class="j-projects-container">
+            {% assign group_projects = site.data.projects | where: "category", category %}
+            {% include project-cards.html %}
+          </div>
+        </section>
+      {% endfor %}
     </div>
 
     <article class="container">

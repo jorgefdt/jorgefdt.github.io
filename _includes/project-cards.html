@@ -1,6 +1,9 @@
-{% for project in site.data.projects %}
+{% for project in group_projects %}
   <div class="j-project">
-    <div class="j-project-title">{{ project.name | escape }}</div>
+    <header class="project-card-heading">
+      <h4 class="j-project-title">{{ project.name | escape }}</h4>
+      {% if project.date %}<small>{{ project.date | escape }}</small>{% endif %}
+    </header>
     <div class="j-project-desc">{{ project.description }}</div>
     <div class="j-project-media">
       {% if project.media.size > 1 %}
