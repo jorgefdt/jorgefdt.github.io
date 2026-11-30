@@ -337,8 +337,8 @@
     ]
   },
   {
-    "name": "Making 2D Collision Detection Faster · 2021",
-    "description": "As a scene fills with objects, which pairs are worth testing for a collision? I used p5.js on iOS to experiment with spatial collision-detection algorithms and ways to cut down the search.",
+    "name": "2D Collision Detection Experiments · 2021",
+    "description": "As a scene fills with objects, which pairs are worth checking for a collision? I used p5.js on iOS to explore ways to narrow that search.",
     "media": [
       {
         "type": "videoIframe",
