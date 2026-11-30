@@ -6,7 +6,7 @@
   },
   {
     "name": "Balance Lab — experiments in feedback control · 2022–2023",
-    "description": "Before working on the biped, I wanted a place to give a controller a push and see how it responded. I built a browser-based test bench where I can disturb an inverted pendulum and plot what happens afterward. The gallery shows three of my experiments: a pendulum, a ramp, and a leg mechanism. I built the lab on iOS using Matter.js, Chart.js, and Bulma.",
+    "description": "Before working on the biped, I wanted a place to give a controller a push and see how it responded. I built a browser-based test bench where I can disturb an inverted pendulum and plot what happens afterward. The gallery shows three of my experiments: a pendulum, a ramp, and a leg mechanism. I built the lab on <span class=\"name\">iOS</span> using <span class=\"name\">Matter.js</span>, <span class=\"name\">Chart.js</span>, and <span class=\"name\">Bulma</span>.",
     "media": [
       {
         "type": "image",
@@ -30,7 +30,7 @@
   },
   {
     "name": "Laser Scanner v1 · July 2023",
-    "description": "Laser shows got me interested in how you steer a beam. For my first scanner, I chose inexpensive stepper motors. They’re slower than the galvanometers used in light shows, but they gave me a practical way to build and test the mechanism. Infrared reflectance sensors help it find its home position. I designed the mounts in Shapr3D and printed them on my Prusa MK3S.",
+    "description": "Laser shows got me interested in how you steer a beam. For my first scanner, I chose inexpensive stepper motors. They’re slower than the galvanometers used in light shows, but they gave me a practical way to build and test the mechanism. Infrared reflectance sensors help it find its home position. I designed the mounts in <span class=\"name\">Shapr3D</span> and printed them on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
         "type": "image",
@@ -49,7 +49,7 @@
   },
   {
     "name": "Workshop Drill Press · December 2023",
-    "description": "I kept drilling holes that came out straight on one side and somewhere else on the other. So I built a small drill press from V-slot profiles, a 12 V motor, and parts I already had in the lab. I designed the printed pieces in Shapr3D and made them on my Prusa MK3S.",
+    "description": "I kept drilling holes that came out straight on one side and somewhere else on the other. So I built a small drill press from V-slot profiles, a 12 V motor, and parts I already had in the lab. I designed the printed pieces in <span class=\"name\">Shapr3D</span> and made them on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
         "type": "image",
@@ -60,7 +60,7 @@
   },
   {
     "name": "Lab Power Box — cutoff and load monitoring · August 2023",
-    "description": "After a few years away from 3D printing, I picked a project I’d actually use at the bench. This box plugs into my existing lab power lines and puts three things within reach: a quick power cutoff, a configurable fuse, and a readout of the connected load. I designed the enclosure in Shapr3D and printed it on my Prusa MK3S.",
+    "description": "After a few years away from 3D printing, I picked a project I’d actually use at the bench. This box plugs into my existing lab power lines and puts three things within reach: a quick power cutoff, a configurable fuse, and a readout of the connected load. I designed the enclosure in <span class=\"name\">Shapr3D</span> and printed it on my <span class=\"name\">Prusa MK3S</span>.",
     "media": [
       {
         "type": "image",
@@ -75,7 +75,7 @@
   },
   {
     "name": "Inverted Pendulums and Self-Balancing Robots · 2021–2023",
-    "description": "An inverted pendulum gave me a way to study one piece of the walking problem: keeping an unstable body upright. I explored several pendulum implementations, worked on a self-balancing robot, and used Webots to study balance in simulation. These are the hardware and simulation experiments behind my later balance work.",
+    "description": "An inverted pendulum gave me a way to study one piece of the walking problem: keeping an unstable body upright. I explored several pendulum implementations, worked on a self-balancing robot, and used <span class=\"name\">Webots</span> to study balance in simulation. These are the hardware and simulation experiments behind my later balance work.",
     "media": [
       {
         "type": "videoIframe",
@@ -99,7 +99,7 @@
   },
   {
     "name": "Perlin Noise Fields · 2022",
-    "description": "Random values sampled independently can look like static. With Perlin noise, nearby samples are related, so a field can vary smoothly across space. I used p5.js on iOS to turn those fields into 3D visualizations. Watch how much structure comes from the relationship between neighbouring samples.",
+    "description": "Random values sampled independently can look like static. With Perlin noise, nearby samples are related, so a field can vary smoothly across space. I used <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span> to turn those fields into 3D visualizations. Watch how much structure comes from the relationship between neighbouring samples.",
     "media": [
       {
         "type": "videoIframe",
@@ -119,7 +119,7 @@
   },
   {
     "name": "Double-SCARA Robot — five-bar linkage · 2022",
-    "description": "Two arms meet at one endpoint. Where can that point reach, and what happens when the links line up? I studied the geometry and singular configurations of this five-bar mechanism, then simulated the design in Java and Processing on iOS. The gallery includes my analysis and design work, plus a separately labelled video of a robot that inspired it.",
+    "description": "Two arms meet at one endpoint. Where can that point reach, and what happens when the links line up? I studied the geometry and singular configurations of this five-bar mechanism, then simulated the design in <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span>. The gallery includes my analysis and design work, plus a separately labelled video of a robot that inspired it.",
     "media": [
       {
         "type": "videoIframe",
@@ -144,7 +144,7 @@
   },
   {
     "name": "Exploring Hand Tracking and Stereo Vision",
-    "description": "I started experimenting with LEAP, MIO, and the OpenCV AI Kit to learn more about hand tracking and stereo vision. I set the project aside while I was still exploring the devices.",
+    "description": "I started experimenting with <span class=\"name\">LEAP</span>, <span class=\"name\">MIO</span>, and the <span class=\"name\">OpenCV</span> AI Kit to learn more about hand tracking and stereo vision. I set the project aside while I was still exploring the devices.",
     "media": [
       {
         "type": "image",
@@ -154,7 +154,7 @@
   },
   {
     "name": "A Task Board Written in Markdown",
-    "description": "I like writing tasks as plain text and reading them as a board. I designed a small Markdown notation for my to-do lists and built a tool that renders them in a Trello-like layout. A Java server handles the text, and the interface uses plain HTML, CSS, and JavaScript.",
+    "description": "I like writing tasks as plain text and reading them as a board. I designed a small <span class=\"name\">Markdown</span> notation for my to-do lists and built a tool that renders them in a <span class=\"name\">Trello</span>-like layout. A <span class=\"name\">Java</span> server handles the text, and the interface uses plain <span class=\"name\">HTML</span>, <span class=\"name\">CSS</span>, and <span class=\"name\">JavaScript</span>.",
     "media": [
       {
         "type": "image",
@@ -164,7 +164,7 @@
   },
   {
     "name": "Cubes City — a packing algorithm you can watch · 2022",
-    "description": "What looks like a little city starts as a rectangle-placement problem. The algorithm chooses a footprint, picks a horizontal or vertical direction, and searches along that line for room to place it. Render the footprints as blocks and you can watch the layout take shape one building at a time. I built it in p5.js on iOS.",
+    "description": "What looks like a little city starts as a rectangle-placement problem. The algorithm chooses a footprint, picks a horizontal or vertical direction, and searches along that line for room to place it. Render the footprints as blocks and you can watch the layout take shape one building at a time. I built it in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
         "type": "videoIframe",
@@ -175,7 +175,7 @@
   },
   {
     "name": "HAL-9001 — a full-size HAL replica · 2020",
-    "description": "I built a full-size replica of HAL’s camera panel from <i>2001: A Space Odyssey</i>, working from the movie blueprints. I 3D-printed the housing and found the lens on eBay. The enclosure is built. Giving HAL a voice was the planned next stage, using Mycroft AI.",
+    "description": "I built a full-size replica of HAL’s camera panel from <i><span class=\"name\">2001: A Space Odyssey</span></i>, working from the movie blueprints. I 3D-printed the housing and found the lens on eBay. The enclosure is built. Giving HAL a voice was the planned next stage, using <span class=\"name\">Mycroft AI</span>.",
     "media": [
       {
         "type": "image",
@@ -206,7 +206,7 @@
   },
   {
     "name": "Room Scanner — three sensing approaches · 2019",
-    "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. A line laser and camera on a Raspberry Pi proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used Java and Processing on the computer to visualize the measurements.",
+    "description": "I tried three ways to scan a room. An Arduino with ultrasound gave me imprecise distance readings. A line laser and camera on a Raspberry Pi proved difficult to keep stable. An infrared time-of-flight sensor gave me usable readings, but the resulting scan was coarse. I used <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on the computer to visualize the measurements.",
     "media": [
       {
         "type": "image",
@@ -234,7 +234,7 @@
   },
   {
     "name": "Animating a Human Eye · 2020",
-    "description": "What makes an animated eye look like it’s looking <i>at</i> something? I built this small Java and Processing prototype on iOS to experiment with human-like eye movement. In the clip, watch the motion itself: the interesting part is how the eye gets from one gaze direction to the next.",
+    "description": "What makes an animated eye look like it’s looking <i>at</i> something? I built this small <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> prototype on <span class=\"name\">iOS</span> to experiment with human-like eye movement. In the clip, watch the motion itself: the interesting part is how the eye gets from one gaze direction to the next.",
     "media": [
       {
         "type": "videoIframe",
@@ -245,7 +245,7 @@
   },
   {
     "name": "Walkers — early legged robot designs",
-    "description": "This is my sketchbook for the walking problem. It includes biped and quadruped designs, balance experiments, and Webots simulations from different stages of the work. The mechanism changed from one iteration to the next. The question stayed the same: how do I move a support leg without losing the robot?<br/><i>Almost done. I just need a few billion dollars and an unbounded number of decades.</i> 😐",
+    "description": "This is my sketchbook for the walking problem. It includes biped and quadruped designs, balance experiments, and <span class=\"name\">Webots</span> simulations from different stages of the work. The mechanism changed from one iteration to the next. The question stayed the same: how do I move a support leg without losing the robot?<br/><i>Almost done. I just need a few billion dollars and an unbounded number of decades.</i> 😐",
     "media": [
       {
         "type": "image",
@@ -268,7 +268,7 @@
   },
   {
     "name": "Phone IMU — visualizing motion data · 2020",
-    "description": "I built an animated display in Java and Processing on iOS to explore how much motion data I could show at a glance. As I moved the phone, I could watch several sensor readings change together.",
+    "description": "I built an animated display in <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> on <span class=\"name\">iOS</span> to explore how much motion data I could show at a glance. As I moved the phone, I could watch several sensor readings change together.",
     "media": [
       {
         "type": "videoIframe",
@@ -279,7 +279,7 @@
   },
   {
     "name": "My 2D Physics Engine — discovering rotation",
-    "description": "I built a 2D physics engine in p5.js on iOS because I wanted to discover for myself how a physics library works. My favourite moment came when I connected simulated atoms with springs to make a composite body. I’d never given the body an angular velocity or written a rule to make it rotate. Then I watched it turn. The rotation emerged from the motion of the individual atoms.",
+    "description": "I built a 2D physics engine in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span> because I wanted to discover for myself how a physics library works. My favourite moment came when I connected simulated atoms with springs to make a composite body. I’d never given the body an angular velocity or written a rule to make it rotate. Then I watched it turn. The rotation emerged from the motion of the individual atoms.",
     "media": [
       {
         "type": "videoIframe",
@@ -290,7 +290,7 @@
   },
   {
     "name": "Boids with Predators and Limited Perception · 2021",
-    "description": "A flock can move as a group even though each individual follows local rules. I started with the classic <a href=\"https://en.m.wikipedia.org/wiki/Boids\">Boids</a> simulation, added predators, and experimented with limits on what each agent could perceive nearby. Watch what happens to the shape of the flock as a predator approaches. Built in p5.js on iOS.",
+    "description": "A flock can move as a group even though each individual follows local rules. I started with the classic <a href=\"https://en.m.wikipedia.org/wiki/Boids\">Boids</a> simulation, added predators, and experimented with limits on what each agent could perceive nearby. Watch what happens to the shape of the flock as a predator approaches. Built in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
         "type": "videoIframe",
@@ -306,7 +306,7 @@
   },
   {
     "name": "Seeing Sound with the FFT · 2019",
-    "description": "A waveform shows how a signal changes over time. A frequency spectrum lets me look at which frequencies make up that sound. I built this Java and Processing experiment to compute the spectrum with a fast Fourier transform, filter the signal, and visualize the result.",
+    "description": "A waveform shows how a signal changes over time. A frequency spectrum lets me look at which frequencies make up that sound. I built this <span class=\"name\">Java</span> and <span class=\"name\">Processing</span> experiment to compute the spectrum with a fast Fourier transform, filter the signal, and visualize the result.",
     "media": [
       {
         "type": "videoIframe",
@@ -327,7 +327,7 @@
   },
   {
     "name": "Wind Fields and Whirlwinds · 2023",
-    "description": "I break an image into pieces and let a simulated wind field carry them. I built primitives for defining flow fields and whirlwinds, then used the image fragments to make the motion visible. Watch a group of nearby pieces as they enter a swirl. Built in p5.js on iOS.",
+    "description": "I break an image into pieces and let a simulated wind field carry them. I built primitives for defining flow fields and whirlwinds, then used the image fragments to make the motion visible. Watch a group of nearby pieces as they enter a swirl. Built in <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span>.",
     "media": [
       {
         "type": "videoIframe",
@@ -338,7 +338,7 @@
   },
   {
     "name": "2D Collision Detection Experiments · 2021",
-    "description": "As a scene fills with objects, which pairs are worth checking for a collision? I used p5.js on iOS to explore ways to narrow that search.",
+    "description": "As a scene fills with objects, which pairs are worth checking for a collision? I used <span class=\"name\">p5.js</span> on <span class=\"name\">iOS</span> to explore ways to narrow that search.",
     "media": [
       {
         "type": "videoIframe",
