@@ -267,8 +267,8 @@
     ]
   },
   {
-    "name": "Motion Sensing with a Phone IMU · 2020",
-    "description": "The motion sensor for this experiment was already in my pocket. I used Java and Processing on iOS to explore the readings from a mobile device’s inertial measurement unit as I moved the device around.",
+    "name": "Phone IMU — visualizing motion data · 2020",
+    "description": "I built an animated display in Java and Processing on iOS to explore how much motion data I could show at a glance. As I moved the phone, I could watch several sensor readings change together.",
     "media": [
       {
         "type": "videoIframe",
