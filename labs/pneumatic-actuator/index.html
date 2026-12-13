@@ -10,68 +10,76 @@
   <body>
     <main>
       <h1>Pneumatic actuator lab</h1>
-      <small>Release v2.2.0 · 2026-12-12</small>
-      <p>
-        Integrated position-controlled teaching model · Captive industrial
-        cylinder
-      </p>
+      <small>Release v2.3.0 · 2026-12-12</small>
+      <p>Position control · Double-acting cylinder</p>
       <section>
         <div class="sim">
-          <svg viewBox="0 0 340 130">
-            <rect
-              x="25"
-              y="25"
-              width="225"
-              height="75"
-              rx="5"
-              fill="#334155"
-              stroke="#94a3b8"
-              stroke-width="3"
-            ></rect>
-            <rect
-              id="left"
-              x="29"
-              y="29"
-              width="102"
-              height="67"
-              fill="#38bdf8"
-            ></rect>
-            <rect
-              id="right"
-              x="145"
-              y="29"
-              width="101"
-              height="67"
-              fill="#38bdf8"
-            ></rect>
-            <g id="moving">
-              <rect x="131" y="28" width="14" height="69" fill="#94a3b8"></rect>
-              <rect
-                id="shaft"
-                x="145"
-                y="58"
-                width="165"
-                height="10"
-                rx="2"
-                fill="#94a3b8"
-              ></rect>
+          <svg
+            viewBox="0 0 352 132"
+            role="img"
+            aria-label="Cylinder, pressure ports, target and load"
+          >
+            <defs>
+              <marker
+                id="arrow"
+                markerWidth="5"
+                markerHeight="5"
+                refX="4"
+                refY="2.5"
+                orient="auto"
+              >
+                <path d="M0 0L5 2.5L0 5Z" fill="#fb977a" />
+              </marker>
+            </defs>
+            <g fill="#e2edf7" font-size="13">
+              <text id="lt" x="12" y="15" />
+              <text id="rt" x="194" y="15" text-anchor="end" />
+              <text
+                id="resistance"
+                x="340"
+                y="15"
+                text-anchor="end"
+                fill="#fb977a"
+              />
+              <text id="dims" x="12" y="127" />
             </g>
-            <text
-              id="lt"
-              x="80"
-              y="65"
-              text-anchor="middle"
-              fill="white"
-              font-size="12"
-            ></text>
-            <text
-              id="rt"
-              x="195"
-              y="48"
-              text-anchor="middle"
-              fill="white"
-              font-size="12"
-            ></text>
+            <g id="assembly">
+              <rect
+                id="shell"
+                fill="#101827"
+                stroke="#91a8bf"
+                stroke-width="3"
+                rx="5"
+              />
+              <path id="ports" stroke="#91a8bf" stroke-width="3" fill="none" />
+              <rect id="left" fill="#38bdf8" />
+              <rect id="right" fill="#38bdf8" />
+              <g id="moving">
+                <rect id="shaft" fill="#98aec5" />
+                <rect id="piston" fill="#dae6f1" />
+                <rect
+                  id="weight"
+                  width="20"
+                  y="49"
+                  height="34"
+                  fill="#fb977a"
+                  rx="3"
+                />
+                <path
+                  id="opposition"
+                  fill="none"
+                  stroke="#fb977a"
+                  stroke-width="2"
+                  marker-end="url(#arrow)"
+                />
+              </g>
+              <path
+                id="goal"
+                stroke="#fbbf24"
+                stroke-width="2"
+                stroke-dasharray="4 3"
+              />
+            </g>
           </svg>
           <div class="actions">
             <button id="animate">Run stroke</button>
@@ -79,69 +87,72 @@
             <button id="rewind">Rewind</button>
           </div>
           <div id="live" aria-live="off"></div>
+          <p id="warning" role="status"></p>
         </div>
-        <select id="mode" aria-label="Direction">
-          <option value="extend">Extension</option>
-          <option value="retract">Retraction</option>
-        </select>
-        <p>
-          Type a value to expand its slider automatically. Open Range to adjust
-          the bounds and step. Parameter changes rewind the stroke.
-        </p>
-        <details id="setups">
-          <summary>Saved setups</summary>
-          <input
-            id="name"
-            aria-label="Setup name"
-            placeholder="Setup name"
-            maxlength="80"
-          /><button id="save">Save setup</button
-          ><select id="saved" aria-label="Saved setup"></select
-          ><button id="loadSetup">Load setup</button
-          ><button id="export">Export JSON</button
-          ><label
-            >Import JSON<input
-              id="import"
-              type="file"
-              accept=".json,application/json"
-          /></label>
-        </details>
-        <small role="status" id="notice"></small>
-        <div id="controls"></div>
-        <div class="grid">
-          <div class="metric">
-            <small>Effective area</small><strong id="area"></strong>
+        <div class="results">
+          <div class="grid">
+            <div class="metric">
+              <small>Effective area</small><strong id="area"></strong>
+            </div>
+            <div class="metric">
+              <small>Theoretical force</small><strong id="force"></strong>
+            </div>
+            <div class="metric">
+              <small>Available driving force</small><strong id="net"></strong>
+            </div>
+            <div class="metric">
+              <small>Equivalent force</small><strong id="kg"></strong>
+            </div>
           </div>
-          <div class="metric">
-            <small>Theoretical force</small><strong id="force"></strong>
-          </div>
-          <div class="metric">
-            <small>Available driving force</small><strong id="net"></strong>
-          </div>
-          <div class="metric">
-            <small>Equivalent force</small><strong id="kg"></strong>
-          </div>
+          <canvas
+            id="trace"
+            width="600"
+            height="130"
+            aria-label="Travel history"
+          ></canvas
+          ><small>Travel history · blue: actual position · amber: target</small>
+          <details>
+            <summary>Formula inspector</summary>
+            <pre id="formula"></pre>
+          </details>
+          <p>
+            <small
+              >Reduced-order compliant servo response; no impact
+              prediction.</small
+            >
+          </p>
         </div>
-        <p id="warning" role="status"></p>
-        <details open>
-          <summary>Formula inspector</summary>
-          <pre id="formula"></pre>
-        </details>
-        <p>
-          <small
-            >Reduced-order compliant servo response; no impact
-            prediction.</small
-          >
-        </p>
-
-        <button id="reset">Reset parameters and ranges</button
-        ><canvas
-          id="trace"
-          width="600"
-          height="130"
-          aria-label="Travel history"
-        ></canvas
-        ><small>Travel history · blue: actual position · amber: target</small>
+        <div class="settings">
+          <select id="mode" aria-label="Direction">
+            <option value="extend">Extension</option>
+            <option value="retract">Retraction</option>
+          </select>
+          <p>
+            Type a value to expand its slider automatically. Open Range to
+            adjust the bounds and step. Parameter changes rewind the stroke.
+          </p>
+          <details id="setups">
+            <summary>Saved setups</summary>
+            <input
+              id="name"
+              aria-label="Setup name"
+              placeholder="Setup name"
+              maxlength="80"
+            /><button id="save">Save setup</button
+            ><select id="saved" aria-label="Saved setup"></select
+            ><button id="loadSetup">Load setup</button
+            ><button id="export">Export JSON</button
+            ><label
+              >Import JSON<input
+                id="import"
+                type="file"
+                accept=".json,application/json"
+            /></label>
+          </details>
+          <small role="status" id="notice"></small>
+          <div id="controls"></div>
+          <button id="reset">Reset parameters and ranges</button>
+        </div>
       </section>
       <p>
         Reduced-order teaching model: normalized compliant position response,
@@ -150,6 +161,7 @@
       </p>
       <details>
         <summary>Release history</summary>
+        <p>v2.3.0 — Phone-first controls and dimensioned cylinder view.</p>
         <p>v2.2.0 — Saved setups and portable JSON configurations.</p>
         <p>
           v2.1.0 — Adjustable ranges, precise inputs and independent simulation
