@@ -347,3 +347,21 @@ summary {
   color: #bceaff;
   font-size: 14px;
 }
+#jump {
+  width: 100%;
+}
+#controls h2 {
+  font-size: 18px;
+  color: #81d9fa;
+  scroll-margin-top: 290px;
+}
+@media (max-height: 520px) {
+  #controls h2 {
+    scroll-margin-top: 10px;
+  }
+}
+@media (min-width: 950px) {
+  .settings {
+    padding-bottom: 20vh;
+  }
+}

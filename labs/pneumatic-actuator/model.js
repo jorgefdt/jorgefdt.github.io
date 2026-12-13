@@ -1,3 +1,5 @@
+import { Cylinder, ambient } from "./gas.js";
+import { Servo, loadAt } from "./control.js";
 // Gauge pressure in bar, dimensions in mm, actual chamber flow in L/min.
 export function calculate(p, direction) {
   if (Object.values(p).some((x) => !Number.isFinite(x) || x < 0))
@@ -14,6 +16,7 @@ export function calculate(p, direction) {
 
   if (!p.mass || !p.dead)
     throw RangeError("Mass and dead volume must be positive.");
+  if (p.deadband >= 100) throw RangeError("Valve deadband must be below 100%.");
   const inner = direction === "extend" ? 0 : p.rod;
   const area = (Math.PI * (p.bore - inner) * (p.bore + inner)) / 4;
   const force = p.pressure * 0.1 * area;
@@ -37,7 +40,6 @@ export function calculate(p, direction) {
   };
 }
 
-import { Cylinder, ambient } from "./gas.js";
 export class Stroke {
   constructor(input, direction) {
     this.direction = direction;
@@ -48,15 +50,21 @@ export class Stroke {
     const metrics = calculate(input, this.direction);
     this.input = Object.freeze({ ...input });
     this.metrics = metrics;
+    this.settled = 0;
     if (this.status === "Complete") this.status = "Paused";
   }
   rewind() {
+    this.servo = new Servo();
+    this.opening = 0;
     this.plant = new Cylinder(this.input, this.direction === "extend");
     this.time = this.settled = 0;
     this.status = "Ready";
   }
   get travel() {
     return this.plant.x / this.plant.length;
+  }
+  get load() {
+    return loadAt(this.input, this.time);
   }
   get velocity() {
     return this.plant.v / this.plant.length;
@@ -88,11 +96,8 @@ export class Stroke {
     while (seconds > 1e-12 && this.status === "Running") {
       const dt = Math.min(seconds, 1 / 2400);
       const error = p.target / 100 - this.travel;
-      const opening = Math.max(
-        -1,
-        Math.min(1, p.gain * error - p.damping * this.velocity),
-      );
-      this.plant.step(p, opening, dt);
+      this.opening = this.servo.step(p, error, this.velocity, dt);
+      this.plant.step(p, this.opening, dt, this.load);
       this.time += dt;
       seconds -= dt;
       if (
@@ -108,7 +113,12 @@ export class Stroke {
         Math.abs(error) < 0.001 && Math.abs(this.velocity) < 0.001
           ? this.settled + dt
           : 0;
-      if (this.settled > 0.2) this.status = "Complete";
+      if (
+        this.settled > 0.2 &&
+        !(p.pulse && p.duration && this.time < p.delay + p.duration + 0.2) &&
+        Math.abs(this.opening) < 0.005
+      )
+        this.status = "Complete";
     }
   }
 }

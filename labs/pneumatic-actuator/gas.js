@@ -32,7 +32,7 @@ export class Cylinder {
     this.b = new Chamber(back, this.dead + this.length * back, p.temperature);
     this.x = this.v = 0;
   }
-  step(p, opening, dt) {
+  step(p, opening, dt, load) {
     const { a, b } = this,
       T = p.temperature;
     const supply = ambient + p.pressure * 1e5;
@@ -41,10 +41,10 @@ export class Cylinder {
     const inlet = opening > 0 ? a : b,
       outlet = opening > 0 ? b : a;
     inlet.connect(supply, capacity, T, dt);
-    outlet.connect(ambient, capacity, T, dt);
+    outlet.connect(ambient, (capacity * p.exhaust) / 100, T, dt);
     const drive =
       (a.pressure(T) - ambient) * a.area - (b.pressure(T) - ambient) * b.area;
-    const force = drive - p.load - p.disturbance;
+    const force = drive - load;
     const momentum = this.v * p.mass + force * dt;
     const threshold = (p.friction + (this.v === 0 ? p.breakaway : 0)) * dt;
     const v =

@@ -16,6 +16,8 @@ export function sample(s) {
   if (points.at(-1)?.t === t) points.pop();
   points.push({
     t,
+    load: s.load,
+    opening: s.opening * 100,
     pressureA: s.pressureA,
     pressureB: s.pressureB,
     position: s.travel * s.input.stroke,
@@ -73,7 +75,8 @@ export function plot() {
     g.stroke();
   }
   line(b, key, "#ce9aff");
-  if (key === "position") line(a, "target", "#fbbf24");
+  if (key === "position")
+    line([...a, { ...a.at(-1), t: end }], "target", "#fbbf24");
   line(a, key, "#38bdf8");
   if (cursor !== null && a.length) {
     const p = a.reduce((best, p) =>

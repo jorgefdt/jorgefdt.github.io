@@ -10,7 +10,7 @@
   <body>
     <main>
       <h1>Pneumatic actuator lab</h1>
-      <small>Release v3.0.0 · 2026-12-12</small>
+      <small>Release v3.1.0 · 2026-12-12</small>
       <p>Position control · Double-acting cylinder</p>
       <section>
         <div class="sim">
@@ -98,15 +98,17 @@
               <small>Theoretical force</small><strong id="force"></strong>
             </div>
             <div class="metric">
-              <small>Available driving force</small><strong id="net"></strong>
+              <small>Static force margin</small><strong id="net"></strong>
             </div>
             <div class="metric">
-              <small>Equivalent force</small><strong id="kg"></strong>
+              <small>Static equivalent</small><strong id="kg"></strong>
             </div>
           </div>
           <div class="plot-tools">
             <select id="signal" aria-label="Signal">
-              <option value="position">Travel (mm)</option>
+              <option value="opening">Valve (%)</option>
+              <option value="load">Load (N)</option>
+              <option selected value="position">Travel (mm)</option>
               <option value="speed">Velocity (mm/s)</option>
               <option value="pressureA">Drive (bar g)</option>
               <option value="pressureB">Return (bar g)</option></select
@@ -160,6 +162,23 @@
             /></label>
           </details>
           <small role="status" id="notice"></small>
+          <details>
+            <summary>Try a load pulse</summary>
+            <p>
+              Pin a baseline run, rewind, then set Load pulse to 20 N. Run
+              again. At 1 second the extra force lasts 0.5 seconds. Compare the
+              travel curves or inspect Load and Valve.
+            </p>
+            <p>
+              Position gain acts on fractional stroke error. Integral gain
+              accumulates error and velocity feedback provides damping. Zero
+              integral gain gives PD control. Valve time constant controls spool
+              lag. Exhaust capacity is relative to inlet capacity.
+            </p>
+          </details>
+          <select id="jump" aria-label="Jump to controls">
+            <option value="">Jump to controls…</option>
+          </select>
           <div id="controls"></div>
           <button id="reset">Reset parameters and ranges</button>
         </div>
@@ -173,6 +192,7 @@
       </p>
       <details>
         <summary>Release history</summary>
+        <p>v3.1.0 — PID tuning, valve response and repeatable load pulses.</p>
         <p>
           v3.0.0 — Two compressible chambers, piston inertia, friction and
           pressure telemetry.

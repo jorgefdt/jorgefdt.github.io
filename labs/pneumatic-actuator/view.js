@@ -1,3 +1,4 @@
+const bar = (x) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(2);
 const element = (id) => document.getElementById(id);
 const format = (x, digits = 1) =>
   x && x < 10 ** -digits ? x.toExponential(2) : x.toFixed(digits);
@@ -36,7 +37,7 @@ function attr(id, values) {
     element(id).setAttribute(key, value);
 }
 
-function cylinder(p, travel, extend) {
+function cylinder(p, travel, extend, load) {
   const length = 80 + (56 * p.stroke) / (100 + p.stroke);
   const h = 30 + (48 * p.bore) / (25 + p.bore);
   const y = 66 - h / 2;
@@ -53,7 +54,7 @@ function cylinder(p, travel, extend) {
   attr("weight", { x: length + 24 });
   attr("opposition", {
     d: extend ? `M${length + 34} 42h-28` : `M${length + 6} 42h28`,
-    opacity: p.load + p.disturbance ? 1 : 0,
+    opacity: load ? 1 : 0,
   });
   attr("goal", { d: `M${goal} ${y - 6}v${h + 12}` });
 }
@@ -63,14 +64,16 @@ export function showMotion({
   direction,
   time,
   status,
+  load,
   pressureA,
   pressureB,
 }) {
-  cylinder(input, travel, direction === "extend");
+  cylinder(input, travel, direction === "extend", load);
+  element("resistance").textContent = format(load) + " N load";
   element("lt").textContent =
-    (direction === "extend" ? pressureA : pressureB).toFixed(2) + " bar";
+    bar(direction === "extend" ? pressureA : pressureB) + " bar";
   element("rt").textContent =
-    (direction === "extend" ? pressureB : pressureA).toFixed(2) + " bar";
+    bar(direction === "extend" ? pressureB : pressureA) + " bar";
   element("live").textContent =
     `Time: ${time.toFixed(1)} s · Travel: ${format(travel * input.stroke)} / ${input.stroke} mm · ${status}`;
 }

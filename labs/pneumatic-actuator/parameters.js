@@ -20,6 +20,13 @@ export const parameters = {
   temperature: parameter("Air temperature", "K", 293, 280, 320),
   gain: parameter("Position gain", "", 4, 1, 8, 0.5),
   damping: parameter("Velocity feedback", "s", 0.3, 0, 2, 0.05),
+  integral: parameter("Integral gain", "1/s", 0, 0, 2, 0.01),
+  deadband: parameter("Valve deadband", "%", 0, 0, 20, 0.1),
+  lag: parameter("Valve time constant", "ms", 0, 0, 100, 1),
+  exhaust: parameter("Exhaust capacity", "%", 100, 0, 200, 5),
+  pulse: parameter("Load pulse", "N", 0, 0, 100),
+  delay: parameter("Pulse start", "s", 1, 0, 10, 0.1),
+  duration: parameter("Pulse duration", "s", 0.5, 0, 5, 0.1),
   disturbance: parameter("Additional opposing load", "N", 0, 0, 20),
 };
 

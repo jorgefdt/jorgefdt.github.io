@@ -3,20 +3,33 @@ import { Stroke } from "./model.js";
 
 export function fresh() {
   return {
-    version: 2,
+    version: 3,
     direction: "extend",
     settings: structuredClone(parameters),
   };
 }
 export function validate(data) {
   if (
-    ![1, 2].includes(data?.version) ||
+    ![1, 2, 3].includes(data?.version) ||
     !["extend", "retract"].includes(data.direction)
   )
     throw Error("Unsupported setup.");
   const clean = fresh();
   clean.direction = data.direction;
   for (const key of Object.keys(parameters)) {
+    if (
+      data.version < 3 &&
+      [
+        "integral",
+        "lag",
+        "deadband",
+        "exhaust",
+        "pulse",
+        "delay",
+        "duration",
+      ].includes(key)
+    )
+      continue;
     if (
       data.version === 1 &&
       ["mass", "dead", "drag", "breakaway", "damping"].includes(key)

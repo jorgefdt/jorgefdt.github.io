@@ -86,3 +86,36 @@ test("sealed chamber conserves mass and follows isothermal compression", () => {
   assert.equal(c.mass, mass);
   assert.ok(Math.abs(c.pressure(293) - 2 * ambient) < 1e-7);
 });
+import { Servo, loadAt } from "../control.js";
+import { validate, fresh } from "../setups.js";
+test("pulse is reproducible and stops at its configured boundary", () => {
+  const p = { ...defaults(), pulse: 25 };
+  assert.deepEqual(
+    [0, 1, 1.499, 1.5].map((t) => loadAt(p, t)),
+    [10, 35, 35, 10],
+  );
+  const s = make(p);
+  s.run();
+  s.advance(1.2);
+  const before = s.travel;
+  s.rewind();
+  s.run();
+  s.advance(1.2);
+  assert.equal(s.travel, before);
+});
+test("valve lag, deadband and anti-windup", () => {
+  const c = new Servo(),
+    p = { ...defaults(), lag: 100, integral: 1 };
+  assert.ok(c.step(p, 1, 0, 0.01) < 0.1);
+  assert.equal(c.integral, 0);
+  assert.equal(new Servo().step({ ...p, deadband: 10 }, 0.01, 0, 0.01), 0);
+  assert.throws(() => make({ deadband: 100 }), RangeError);
+});
+test("earlier setups migrate and bad ranges fail", () => {
+  const data = fresh();
+  data.version = 2;
+  delete data.settings.pulse;
+  assert.equal(validate(data).settings.pulse.value, 0);
+  data.settings.flow.step = 0;
+  assert.throws(() => validate(data));
+});
