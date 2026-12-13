@@ -1,5 +1,5 @@
-import { Cylinder, ambient } from "./gas.js";
-import { Servo, loadAt } from "./control.js";
+import { Cylinder, ambient } from "./gas.js?v=3.1.1";
+import { Servo, loadAt } from "./control.js?v=3.1.1";
 // Gauge pressure in bar, dimensions in mm, actual chamber flow in L/min.
 export function calculate(p, direction) {
   if (Object.values(p).some((x) => !Number.isFinite(x) || x < 0))

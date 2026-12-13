@@ -1,4 +1,4 @@
-import { parameters } from "./parameters.js";
+import { parameters } from "./parameters.js?v=3.1.1";
 
 export function buildControls(container, settings, commit, saveRange) {
   container.replaceChildren();

@@ -1,5 +1,5 @@
-import { parameters } from "./parameters.js";
-import { Stroke } from "./model.js";
+import { parameters } from "./parameters.js?v=3.1.1";
+import { Stroke } from "./model.js?v=3.1.1";
 
 export function fresh() {
   return {

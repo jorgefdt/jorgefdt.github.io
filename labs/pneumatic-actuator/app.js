@@ -1,11 +1,11 @@
-import { fresh, values, setupPanel } from "./setups.js";
-import { Stroke } from "./model.js";
-import { buildControls } from "./controls.js";
-import { showParameters, showMotion } from "./view.js";
+import { fresh, values, setupPanel } from "./setups.js?v=3.1.1";
+import { Stroke } from "./model.js?v=3.1.1";
+import { buildControls } from "./controls.js?v=3.1.1";
+import { showParameters, showMotion } from "./view.js?v=3.1.1";
 
 const mode = document.getElementById("mode");
-import { Clock } from "./clock.js";
-import { sample, plot, clear } from "./plot.js";
+import { Clock } from "./clock.js?v=3.1.1";
+import { sample, plot, clear } from "./plot.js?v=3.1.1";
 let stroke, frame;
 const clock = new Clock();
 function draw() {
