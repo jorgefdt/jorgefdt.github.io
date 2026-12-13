@@ -16,6 +16,8 @@ export function sample(s) {
   if (points.at(-1)?.t === t) points.pop();
   points.push({
     t,
+    pressureA: s.pressureA,
+    pressureB: s.pressureB,
     position: s.travel * s.input.stroke,
     speed: s.velocity * s.input.stroke,
     target: (s.input.target * s.input.stroke) / 100,

@@ -37,7 +37,7 @@ function applySetup(data) {
     data.settings,
     (key, value) => {
       const next = { ...stroke.input, [key]: value };
-      if (["bore", "rod", "stroke"].includes(key)) configure(next);
+      if (["bore", "rod", "stroke", "dead"].includes(key)) configure(next);
       else {
         stroke.tune(next);
         showParameters(stroke);

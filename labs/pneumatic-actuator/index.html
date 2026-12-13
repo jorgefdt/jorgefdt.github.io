@@ -10,7 +10,7 @@
   <body>
     <main>
       <h1>Pneumatic actuator lab</h1>
-      <small>Release v2.4.0 · 2026-12-12</small>
+      <small>Release v3.0.0 · 2026-12-12</small>
       <p>Position control · Double-acting cylinder</p>
       <section>
         <div class="sim">
@@ -107,7 +107,9 @@
           <div class="plot-tools">
             <select id="signal" aria-label="Signal">
               <option value="position">Travel (mm)</option>
-              <option value="speed">Velocity (mm/s)</option></select
+              <option value="speed">Velocity (mm/s)</option>
+              <option value="pressureA">Drive (bar g)</option>
+              <option value="pressureB">Return (bar g)</option></select
             ><button id="pin">Pin run</button>
           </div>
           <canvas
@@ -124,7 +126,7 @@
           </details>
           <p>
             <small
-              >Reduced-order compliant servo response; no impact
+              >Static force estimates at supply pressure. No impact
               prediction.</small
             >
           </p>
@@ -136,8 +138,8 @@
           </select>
           <p>
             Type a value to expand its slider automatically. Open Range to
-            adjust the bounds and step. Only direction, geometry and setup
-            changes rewind the stroke.
+            adjust the bounds and step. Only direction, geometry, dead volume
+            and setup changes rewind the stroke.
           </p>
           <details id="setups">
             <summary>Saved setups</summary>
@@ -163,12 +165,18 @@
         </div>
       </section>
       <p>
-        Reduced-order teaching model: normalized compliant position response,
-        temperature-dependent stiffness, metered speed limit and static load
-        feasibility. Not a calibrated gas-flow or impact solver.
+        Isothermal ideal gas in two variable volumes. Chamber labels show gauge
+        pressure. Rated flow uses supply conditions. The valve uses an
+        approximate restriction law. Load acts against the selected direction. A
+        velocity ceiling and rigid stops limit motion. This model has no
+        hardware calibration.
       </p>
       <details>
         <summary>Release history</summary>
+        <p>
+          v3.0.0 — Two compressible chambers, piston inertia, friction and
+          pressure telemetry.
+        </p>
         <p>v2.4.0 — Live tuning, fixed-step clock and touch telemetry.</p>
         <p>v2.3.0 — Phone-first controls and dimensioned cylinder view.</p>
         <p>v2.2.0 — Saved setups and portable JSON configurations.</p>

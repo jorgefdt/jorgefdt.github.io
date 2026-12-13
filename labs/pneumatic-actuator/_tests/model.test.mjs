@@ -66,3 +66,23 @@ test("live tuning retains position and integration is refresh independent", () =
   }
   assert.equal(simulate(60), simulate(120));
 });
+test("pressure, load and inertia affect trajectories", () => {
+  function position(p) {
+    const s = make(p);
+    s.run();
+    s.advance(0.1);
+    return s.travel;
+  }
+  assert.ok(position({ pressure: 4 }) > position({}));
+  assert.ok(position({ load: 90 }) < position({}));
+  assert.ok(position({ mass: 5 }) < position({}));
+});
+import { Chamber, ambient } from "../gas.js";
+test("sealed chamber conserves mass and follows isothermal compression", () => {
+  const c = new Chamber(0.001, 0.0001, 293);
+  const mass = c.mass;
+  c.volume /= 2;
+  c.connect(ambient, 0, 293, 0.01);
+  assert.equal(c.mass, mass);
+  assert.ok(Math.abs(c.pressure(293) - 2 * ambient) < 1e-7);
+});

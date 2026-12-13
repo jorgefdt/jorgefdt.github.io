@@ -12,18 +12,17 @@ export function calculate(p, direction) {
     );
   if (p.target > 100) throw new RangeError("Target travel cannot exceed 100%.");
 
+  if (!p.mass || !p.dead)
+    throw RangeError("Mass and dead volume must be positive.");
   const inner = direction === "extend" ? 0 : p.rod;
   const area = (Math.PI * (p.bore - inner) * (p.bore + inner)) / 4;
   const force = p.pressure * 0.1 * area;
   const margin = force - p.friction - p.load - p.disturbance;
   const available = Math.max(0, margin);
   const speed = Math.min(p.speedCap, (p.flow * 1e6) / 60 / area);
-  const stiffness = p.gain * (p.temperature / 293);
   if (
     !(area > 0) ||
-    ![area, force, margin, speed, speed / p.stroke, stiffness].every(
-      Number.isFinite,
-    )
+    ![area, force, margin, speed, speed / p.stroke].every(Number.isFinite)
   )
     throw new RangeError(
       "These values exceed the numerical range of the model.",
@@ -35,77 +34,81 @@ export function calculate(p, direction) {
     available,
     kgf: available / 9.80665,
     speed,
-    stiffness,
   };
 }
 
-// Normalized teaching response. Force is a feasibility gate, not acceleration.
+import { Cylinder, ambient } from "./gas.js";
 export class Stroke {
   constructor(input, direction) {
-    this.input = Object.freeze({ ...input });
     this.direction = direction;
-    this.metrics = calculate(input, direction);
+    this.tune(input);
     this.rewind();
   }
-
   tune(input) {
     const metrics = calculate(input, this.direction);
     this.input = Object.freeze({ ...input });
     this.metrics = metrics;
-    if (this.status === "Running" && this.warning) this.status = "Stalled";
     if (this.status === "Complete") this.status = "Paused";
   }
-
   rewind() {
-    this.time = this.travel = this.velocity = 0;
+    this.plant = new Cylinder(this.input, this.direction === "extend");
+    this.time = this.settled = 0;
     this.status = "Ready";
   }
-
+  get travel() {
+    return this.plant.x / this.plant.length;
+  }
+  get velocity() {
+    return this.plant.v / this.plant.length;
+  }
+  get pressureA() {
+    return (this.plant.a.pressure(this.input.temperature) - ambient) / 1e5;
+  }
+  get pressureB() {
+    return (this.plant.b.pressure(this.input.temperature) - ambient) / 1e5;
+  }
   get warning() {
-    if (!this.input.target) return "";
-    if (!this.metrics.available)
-      return "Insufficient force to overcome resistance.";
-    if (!this.metrics.speed)
-      return "Flow and speed limit must be positive for motion.";
-    if (!this.metrics.stiffness) return "Increase gain to enable motion.";
+    const p = this.input;
+    if (!p.flow || !p.speedCap || !p.gain)
+      return "Check flow, velocity ceiling and position gain.";
+    if (this.metrics.available <= p.breakaway)
+      return "Insufficient static force for forward breakaway.";
     return "";
   }
-
   run() {
     if (this.status === "Complete") this.rewind();
-    this.status = this.warning
-      ? "Stalled"
-      : this.input.target || this.travel
-        ? "Running"
-        : "Complete";
+    this.status =
+      this.warning && !this.time && this.input.target ? "Stalled" : "Running";
   }
-
   pause() {
     if (this.status === "Running") this.status = "Paused";
   }
-
   advance(seconds) {
-    const { target, stroke, damping } = this.input;
-    const { stiffness, speed } = this.metrics;
-    const limit = speed / stroke;
-    // Implicit spring and damping terms for adjustable gains.
-    while (seconds > 0 && this.status === "Running") {
-      const dt = Math.min(seconds, 1 / 240);
-      const error = target / 100 - this.travel;
-      const next =
-        (this.velocity + dt * stiffness * error) /
-        (1 + dt * damping + dt * dt * stiffness);
-      this.velocity = Math.max(-limit, Math.min(limit, next));
-      this.travel = Math.max(0, Math.min(1, this.travel + this.velocity * dt));
+    const p = this.input;
+    while (seconds > 1e-12 && this.status === "Running") {
+      const dt = Math.min(seconds, 1 / 2400);
+      const error = p.target / 100 - this.travel;
+      const opening = Math.max(
+        -1,
+        Math.min(1, p.gain * error - p.damping * this.velocity),
+      );
+      this.plant.step(p, opening, dt);
       this.time += dt;
       seconds -= dt;
       if (
-        Math.abs(target / 100 - this.travel) < 0.001 &&
-        Math.abs(this.velocity) < Math.min(0.001, limit * 0.01)
+        ![this.travel, this.velocity, this.pressureA, this.pressureB].every(
+          Number.isFinite,
+        )
       ) {
-        this.status = "Complete";
-        this.velocity = 0;
+        this.rewind();
+        this.status = "Numerical limit";
+        break;
       }
+      this.settled =
+        Math.abs(error) < 0.001 && Math.abs(this.velocity) < 0.001
+          ? this.settled + dt
+          : 0;
+      if (this.settled > 0.2) this.status = "Complete";
     }
   }
 }

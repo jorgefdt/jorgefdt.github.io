@@ -13,7 +13,7 @@ export function showParameters({ input: p, metrics: m, direction, warning }) {
 F = ${p.pressure} × 0.1 × A = ${format(m.force, 2)} N
 Available = max(0, F − ${p.friction} − ${p.load} − ${p.disturbance}) = ${format(m.available, 2)} N
 kgf = Available / 9.80665
-Speed limit = min(${p.speedCap}, flow × 10⁶ / (60 × A)) = ${format(m.speed, 2)} mm/s`;
+Nominal flow speed = min(${p.speedCap}, flow × 10⁶ / (60 × A)) = ${format(m.speed, 2)} mm/s`;
   element("warning").textContent = warning;
   element("left").setAttribute("opacity", extend ? 0.4 : 0.08);
   element("right").setAttribute("opacity", extend ? 0.08 : 0.4);
@@ -57,8 +57,20 @@ function cylinder(p, travel, extend) {
   });
   attr("goal", { d: `M${goal} ${y - 6}v${h + 12}` });
 }
-export function showMotion({ input, travel, direction, time, status }) {
+export function showMotion({
+  input,
+  travel,
+  direction,
+  time,
+  status,
+  pressureA,
+  pressureB,
+}) {
   cylinder(input, travel, direction === "extend");
+  element("lt").textContent =
+    (direction === "extend" ? pressureA : pressureB).toFixed(2) + " bar";
+  element("rt").textContent =
+    (direction === "extend" ? pressureB : pressureA).toFixed(2) + " bar";
   element("live").textContent =
     `Time: ${time.toFixed(1)} s · Travel: ${format(travel * input.stroke)} / ${input.stroke} mm · ${status}`;
 }
