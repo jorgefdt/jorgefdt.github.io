@@ -1,0 +1,189 @@
+body {
+  font: 16px system-ui;
+  background: #101827;
+  color: #e5edf7;
+  margin: 0;
+}
+main {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 20px;
+}
+section {
+  background: #1c293b;
+  border: 1px solid #35455b;
+  border-radius: 18px;
+  padding: 24px;
+}
+h1 {
+  margin: 0;
+}
+p,
+small {
+  color: #aebed0;
+}
+label {
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+input {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+select,
+button {
+  font: inherit;
+  padding: 10px;
+  border-radius: 8px;
+  background: #26384e;
+  color: white;
+  border: 1px solid #52647b;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+.metric {
+  background: #101827;
+  padding: 16px;
+  border-radius: 10px;
+}
+.metric strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
+}
+svg {
+  width: 100%;
+  height: auto;
+}
+button {
+  width: 100%;
+}
+input[type="number"] {
+  width: 6em;
+  background: #101827;
+  color: white;
+  border: 1px solid #52647b;
+  border-radius: 6px;
+  padding: 5px;
+  font: inherit;
+}
+details {
+  margin: 18px 0;
+}
+summary {
+  cursor: pointer;
+}
+#formula {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+button + button {
+  margin-top: 10px;
+}
+.sim {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1c293b;
+  padding: 6px 0 10px;
+}
+.sim svg {
+  display: block;
+  max-height: 135px;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+}
+.actions button {
+  margin: 0;
+  flex: 1;
+  padding: 10px 4px;
+}
+#live {
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+  font-size: 14px;
+}
+#moving {
+  transition: none;
+}
+@media (max-width: 600px) {
+  main {
+    margin: 0;
+    padding: 12px;
+  }
+  section {
+    padding: 12px;
+  }
+  .grid {
+    gap: 8px;
+  }
+  .metric {
+    padding: 10px;
+  }
+  .metric strong {
+    font-size: 20px;
+  }
+}
+.module {
+  margin-top: 16px;
+}
+canvas {
+  width: 100%;
+  height: 130px;
+  background: #101827;
+  border-radius: 8px;
+}
+.module input[type="range"] {
+  margin: 8px 0;
+}
+
+.range-settings {
+  margin: 4px 0 14px;
+  color: #aebed0;
+  font-size: 0.9rem;
+}
+.bounds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.bounds label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 8px 0;
+}
+.bounds input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+.bounds button {
+  grid-column: 1/-1;
+}
+#warning {
+  color: #ffc071;
+}
+#formula,
+strong {
+  overflow-wrap: anywhere;
+}
+input[type="range"] {
+  margin: 8px 0;
+  min-height: 22px;
+}
+@media (max-height: 520px) {
+  .sim {
+    position: static;
+  }
+}
+small[role="alert"] {
+  color: #ffc071;
+}

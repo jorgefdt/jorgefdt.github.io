@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Stroke } from "../model.js";
+import { defaults } from "../parameters.js";
+
+const make = (changes = {}, direction = "extend") =>
+  new Stroke({ ...defaults(), ...changes }, direction);
+
+test("force and flow calculations", () => {
+  assert.equal(make().metrics.available.toFixed(2), "83.17");
+  assert.equal(make({}, "retract").metrics.available.toFixed(2), "67.47");
+  assert.equal(make().metrics.speed.toFixed(2), "16.98");
+  assert.equal(make({ speedCap: 5 }).metrics.speed, 5);
+});
+
+test("domain is independent of slider presets", () => {
+  assert.equal(make({ pressure: 10.234, rod: 24.99 }).input.pressure, 10.234);
+  for (const patch of [
+    { rod: 25 },
+    { stroke: 0 },
+    { pressure: -1 },
+    { target: 101 },
+    { flow: NaN },
+  ])
+    assert.throws(() => make(patch), RangeError);
+});
+
+test("overload and closed flow stall", () => {
+  for (const s of [make({ load: 100 }), make({ flow: 0 })]) {
+    s.run();
+    s.advance(1);
+    assert.equal(s.status, "Stalled");
+    assert.equal(s.travel, 0);
+  }
+});
+
+test("pause, rewind, partial target and replay", () => {
+  const s = make({ target: 50 });
+  s.run();
+  s.advance(1);
+  s.pause();
+  const before = s.travel;
+  s.advance(1);
+  assert.equal(s.travel, before);
+  s.rewind();
+  assert.equal(s.velocity, 0);
+  s.run();
+  s.advance(20);
+  assert.equal(s.status, "Complete");
+  assert.ok(Math.abs(s.travel - 0.5) < 0.001);
+  s.run();
+  assert.equal(s.time, 0);
+  assert.equal(s.travel, 0);
+});
