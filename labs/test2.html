@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>5mm Pneumatic Launcher Simulator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
+    .container { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 330px 1fr; gap: 20px; }
+    .panel { background: #1e293b; padding: 18px; border-radius: 10px; border: 1px solid #334155; }
+    h2 { margin-top: 0; font-size: 1.05rem; color: #38bdf8; }
+    .control { margin-bottom: 13px; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+    input[type=range] { width: 100%; accent-color: #38bdf8; }
+    .toggle { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; margin: 12px 0 16px; cursor: pointer; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: #0f172a; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
+    .kpi .val { font-size: 1.05rem; font-weight: 700; color: #38bdf8; }
+    .kpi .sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+    .kpi .lbl { font-size: 0.70rem; color: #94a3b8; margin-top: 4px; }
+    .warn { background: #450a0a; border: 1px solid #ef4444; color: #fca5a5; padding: 8px 12px; border-radius: 6px; font-size: 0.80rem; margin-bottom: 12px; display: none; }
+    canvas { width: 100%; background: #020617; border-radius: 8px; border: 1px solid #334155; display: block; margin-bottom: 12px; }
+    button { width: 100%; padding: 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h2>Launcher Parameters (5 mm)</h2>
+      <div class="control"><label>Chamber Volume (V₀) <span id="v0_val">25.0 cm³</span></label><input id="v0" type="range" min="1" max="100" step="0.5" value="25.0"></div>
+      <div class="control"><label>Barrel Length (L) <span id="l_val">400 mm</span></label><input id="l" type="range" min="100" max="1000" step="10" value="400"></div>
+      <div class="control"><label>Bore Diameter (d) <span id="d_val">5.0 mm</span></label><input id="d" type="range" min="3.0" max="12.0" step="0.1" value="5.0"></div>
+      <div class="control"><label>Projectile Mass (m) <span id="m_val">0.50 g</span></label><input id="m" type="range" min="0.1" max="5.0" step="0.05" value="0.5"></div>
+      <div class="control"><label>Launch Angle (θ) <span id="ang_val">15°</span></label><input id="ang" type="range" min="0" max="85" step="1" value="15"></div>
+      <div class="control"><label>Target Muzzle Vel (v) <span id="vel_val">200 m/s</span></label><input id="vel" type="range" min="50" max="320" step="5" value="200"></div>
+      <label class="toggle"><input id="drag" type="checkbox" checked> Include Air Drag (Sphere Cd = 0.47)</label>
+      <button id="fire">Fire Launch Animation</button>
+    </div>
+
+    <div class="panel">
+      <div id="warn" class="warn">⚠️ Over-expansion: Muzzle exit pressure drops below atmospheric (suction drag occurs). Increase V₀ or shorten barrel L.</div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="val" id="p0_kpa">—</div>
+          <div class="sub" id="p0_real">Est. Real (η=0.55): —</div>
+          <div class="lbl">Required Gauge Pressure</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="pf_kpa">—</div>
+          <div class="sub" id="vb_val">Barrel Vol: —</div>
+          <div class="lbl">Muzzle Exit Gauge Pressure</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="range_m">—</div>
+          <div class="sub" id="flight_t">Flight Time: —</div>
+          <div class="lbl">Max Range / Apex Height</div>
+        </div>
+      </div>
+      <canvas id="trajCanvas" width="630" height="275"></canvas>
+      <canvas id="pressCanvas" width="630" height="160"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const GAMMA = 1.4, PATM = 101325, G = 9.81, RHO_AIR = 1.225, CD = 0.47;
+    const ids = ['v0', 'l', 'd', 'm', 'ang', 'vel', 'drag'];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    let animT = null, animId = null;
+
+    function integrateTrajectory(x0, y0, v, theta, m, d, useDrag) {
+      const A = Math.PI * d * d / 4;
+      const kDrag = useDrag ? (0.5 * RHO_AIR * CD * A) / m : 0;
+      const dt = 0.005;
+      let t = 0, x = x0, y = y0, vx = v * Math.cos(theta), vy = v * Math.sin(theta);
+      let maxH = y0;
+      const pts = [{ t, x, y }];
+
+      while (y >= 0 && t < 60) {
+        const speed = Math.hypot(vx, vy);
+        const ax = -kDrag * speed * vx;
+        const ay = -G - kDrag * speed * vy;
+        vx += ax * dt;
+        vy += ay * dt;
+        x += vx * dt;
+        y += vy * dt;
+        t += dt;
+        if (y > maxH) maxH = y;
+        if (pts.length < 600 || y <= 0) pts.push({ t, x, y: Math.max(0, y) });
+      }
+      return { pts, maxRange: x, maxHeight: maxH, tFlight: t };
+    }
+
+    function compute() {
+      const V0 = parseFloat(els.v0.value) * 1e-6; // cm³ -> m³
+      const L = parseFloat(els.l.value) / 1000;   // mm -> m
+      const d = parseFloat(els.d.value) / 1000;   // mm -> m
+      const m = parseFloat(els.m.value) / 1000;   // g -> kg
+      const theta = parseFloat(els.ang.value) * Math.PI / 180;
+      const v = parseFloat(els.vel.value);
+      const useDrag = els.drag.checked;
+
+      document.getElementById('v0_val').textContent = (V0 * 1e6).toFixed(1) + ' cm³';
+      document.getElementById('l_val').textContent = (L * 1000).toFixed(0) + ' mm';
+      document.getElementById('d_val').textContent = (d * 1000).toFixed(1) + ' mm';
+      document.getElementById('m_val').textContent = (m * 1000).toFixed(2) + ' g';
+      document.getElementById('ang_val').textContent = els.ang.value + '°';
+      document.getElementById('vel_val').textContent = v.toFixed(0) + ' m/s';
+
+      const A = Math.PI * d * d / 4;
+      const Vb = A * L;
+      const Vf = V0 + Vb;
+      const W_mech = 0.5 * m * v * v + m * G * L * Math.sin(theta) + PATM * Vb;
+      const P0_abs = ((GAMMA - 1) * W_mech) / (V0 * (1 - Math.pow(V0 / Vf, GAMMA - 1)));
+      const P0_gauge = P0_abs - PATM;
+      const Pf_gauge = P0_abs * Math.pow(V0 / Vf, GAMMA) - PATM;
+
+      const x0 = L * Math.cos(theta);
+      const y0 = (theta === 0 ? 1.5 : 0) + L * Math.sin(theta);
+      const traj = integrateTrajectory(x0, y0, v, theta, m, d, useDrag);
+      const vacTraj = integrateTrajectory(x0, y0, v, theta, m, d, false);
+
+      document.getElementById('p0_kpa').textContent = `${(P0_gauge / 1000).toFixed(0)} kPa (${(P0_gauge / 1e5).toFixed(1)} bar)`;
+      document.getElementById('p0_real').textContent = `Est. Real (η=0.55): ${((P0_gauge / 0.55) / 1e5).toFixed(1)} bar`;
+      document.getElementById('pf_kpa').textContent = `${(Pf_gauge / 1000).toFixed(0)} kPa (${(Pf_gauge / 1e5).toFixed(1)} bar)`;
+      document.getElementById('vb_val').textContent = `Barrel Vol: ${(Vb * 1e6).toFixed(2)} cm³`;
+      document.getElementById('range_m').textContent = `${traj.maxRange.toFixed(1)} m / ${traj.maxHeight.toFixed(1)} m`;
+      document.getElementById('flight_t').textContent = `Flight Time: ${traj.tFlight.toFixed(2)} s`;
+      document.getElementById('warn').style.display = Pf_gauge <= 0 ? 'block' : 'none';
+
+      drawTrajectory({ x0, y0, traj, vacTraj, useDrag });
+      drawPressure({ L, V0, A, P0_abs });
+    }
+
+    function drawTrajectory({ x0, y0, traj, vacTraj, useDrag }) {
+      const c = document.getElementById('trajCanvas'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const ref = useDrag ? traj : vacTraj;
+      const pad = 35;
+      const scaleX = (c.width - 2 * pad) / Math.max(ref.maxRange, 5);
+      const scaleY = (c.height - 2 * pad) / Math.max(ref.maxHeight * 1.25, 2);
+      const scale = Math.min(scaleX, scaleY);
+      const toX = x => pad + x * scale, toY = y => c.height - pad - y * scale;
+
+      // Ground
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(pad, toY(0)); ctx.lineTo(c.width - pad, toY(0)); ctx.stroke();
+
+      // Trajectory path
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+      traj.pts.forEach((p, i) => i === 0 ? ctx.moveTo(toX(p.x), toY(p.y)) : ctx.lineTo(toX(p.x), toY(p.y)));
+      ctx.stroke();
+
+      // Barrel
+      const baseY = y0 - (x0 * Math.tan(parseFloat(els.ang.value) * Math.PI / 180));
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.beginPath();
+      ctx.moveTo(toX(0), toY(baseY)); ctx.lineTo(toX(x0), toY(y0)); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+      ctx.fillText(useDrag ? 'Trajectory (With Air Drag)' : 'Trajectory (Ideal Vacuum)', pad, 18);
+
+      // Animated projectile
+      if (animT !== null) {
+        const pt = traj.pts.find(p => p.t >= animT) || traj.pts[traj.pts.length - 1];
+        ctx.fillStyle = '#ef4444'; ctx.beginPath();
+        ctx.arc(toX(pt.x), toY(pt.y), 5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawPressure({ L, V0, A, P0_abs }) {
+      const c = document.getElementById('pressCanvas'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const pad = 35, pMax = Math.max((P0_abs - PATM) / 1e5, 1);
+      ctx.strokeStyle = '#475569'; ctx.setLineDash([4, 4]); ctx.beginPath();
+      ctx.moveTo(pad, c.height - pad); ctx.lineTo(c.width - pad, c.height - pad); ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const x = (i / 80) * L;
+        const pBar = (P0_abs * Math.pow(V0 / (V0 + A * x), GAMMA) - PATM) / 1e5;
+        const cx = pad + (i / 80) * (c.width - 2 * pad);
+        const cy = (c.height - pad) - (Math.max(pBar, -1) / pMax) * (c.height - 2 * pad);
+        i === 0 ? ctx.moveTo(cx, cy) : ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+      ctx.fillText('Adiabatic Gauge Pressure (bar) vs. Barrel Position (0 → 400 mm)', pad, 18);
+    }
+
+    ids.forEach(id => els[id].addEventListener('input', () => { animT = null; compute(); }));
+    document.getElementById('fire').addEventListener('click', () => {
+      if (animId) cancelAnimationFrame(animId);
+      const start = performance.now();
+      function step(now) {
+        animT = (now - start) / 1000;
+        compute();
+        if (animT < 30) animId = requestAnimationFrame(step);
+      }
+      animId = requestAnimationFrame(step);
+    });
+    compute();
+  </script>
+</body>
+</html>
