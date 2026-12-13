@@ -187,3 +187,17 @@ input[type="range"] {
 small[role="alert"] {
   color: #ffc071;
 }
+#setups > * {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 6px 0;
+  min-height: 44px;
+}
+#setups input {
+  font-size: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+#setups label {
+  display: block;
+}

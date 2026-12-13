@@ -1,4 +1,4 @@
-import { defaults } from "./parameters.js";
+import { fresh, values, setupPanel } from "./setups.js";
 import { Stroke } from "./model.js";
 import { buildControls } from "./controls.js";
 import { showParameters, showMotion } from "./view.js";
@@ -30,15 +30,29 @@ function configure(input) {
   draw();
 }
 
-function reset() {
-  mode.value = "extend";
-  configure(defaults());
-  buildControls(document.getElementById("controls"), (key, value) => {
-    configure({ ...stroke.input, [key]: value });
-  });
+let setup;
+function applySetup(data) {
+  setup = data;
+  mode.value = data.direction;
+  configure(values(data));
+  buildControls(
+    document.getElementById("controls"),
+    data.settings,
+    (key, value) => {
+      configure({ ...stroke.input, [key]: value });
+    },
+    (key, range) => {
+      Object.assign(data.settings[key], range);
+      saveCurrent(data);
+    },
+  );
 }
-
-mode.onchange = () => configure(stroke.input);
+const saveCurrent = setupPanel(applySetup);
+mode.onchange = () => {
+  configure(stroke.input);
+  setup.direction = mode.value;
+  saveCurrent(setup);
+};
 document.getElementById("animate").onclick = () => {
   cancelAnimationFrame(frame);
   stroke.run();
@@ -56,5 +70,7 @@ document.getElementById("rewind").onclick = () => {
   stroke.rewind();
   draw();
 };
-document.getElementById("reset").onclick = reset;
-reset();
+document.getElementById("reset").onclick = () => {
+  applySetup(fresh());
+  saveCurrent(setup);
+};

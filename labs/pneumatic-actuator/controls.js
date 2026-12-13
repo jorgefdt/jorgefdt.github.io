@@ -1,6 +1,6 @@
 import { parameters } from "./parameters.js";
 
-export function buildControls(container, commit) {
+export function buildControls(container, settings, commit, saveRange) {
   container.replaceChildren();
   for (const [key, spec] of Object.entries(parameters)) {
     const group = document.createElement("div");
@@ -24,7 +24,7 @@ export function buildControls(container, commit) {
     const slider = group.querySelector("[type=range]");
     const form = group.querySelector("form");
     const { low, high, stepSize } = form.elements;
-    let { value, min, max, step } = spec;
+    let { value, min, max, step } = settings[key];
 
     function sync() {
       slider.min = low.value = min;
@@ -43,6 +43,7 @@ export function buildControls(container, commit) {
         value = candidate;
         min = Math.min(min, value);
         max = Math.max(max, value);
+        saveRange(key, { value, min, max, step });
       } catch (error) {
         message.textContent = error.message;
       }
@@ -88,6 +89,7 @@ export function buildControls(container, commit) {
       min = a;
       max = b;
       step = s;
+      saveRange(key, { value, min, max, step });
       sync();
       group.querySelector("details").open = false;
     };

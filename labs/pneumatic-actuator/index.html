@@ -10,7 +10,7 @@
   <body>
     <main>
       <h1>Pneumatic actuator lab</h1>
-      <small>Release v2.1.0 · 2026-12-12</small>
+      <small>Release v2.2.0 · 2026-12-12</small>
       <p>
         Integrated position-controlled teaching model · Captive industrial
         cylinder
@@ -88,6 +88,25 @@
           Type a value to expand its slider automatically. Open Range to adjust
           the bounds and step. Parameter changes rewind the stroke.
         </p>
+        <details id="setups">
+          <summary>Saved setups</summary>
+          <input
+            id="name"
+            aria-label="Setup name"
+            placeholder="Setup name"
+            maxlength="80"
+          /><button id="save">Save setup</button
+          ><select id="saved" aria-label="Saved setup"></select
+          ><button id="loadSetup">Load setup</button
+          ><button id="export">Export JSON</button
+          ><label
+            >Import JSON<input
+              id="import"
+              type="file"
+              accept=".json,application/json"
+          /></label>
+        </details>
+        <small role="status" id="notice"></small>
         <div id="controls"></div>
         <div class="grid">
           <div class="metric">
@@ -131,6 +150,7 @@
       </p>
       <details>
         <summary>Release history</summary>
+        <p>v2.2.0 — Saved setups and portable JSON configurations.</p>
         <p>
           v2.1.0 — Adjustable ranges, precise inputs and independent simulation
           model.
