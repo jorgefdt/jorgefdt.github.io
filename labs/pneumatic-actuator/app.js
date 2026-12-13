@@ -4,24 +4,21 @@ import { buildControls } from "./controls.js";
 import { showParameters, showMotion } from "./view.js";
 
 const mode = document.getElementById("mode");
-let stroke, frame, last;
-const samples = [];
-
+import { Clock } from "./clock.js";
+import { sample, plot, clear } from "./plot.js";
+let stroke, frame;
+const clock = new Clock();
 function draw() {
-  const { time, travel } = stroke;
-  if (!time) samples.length = 0;
-  if (samples.at(-1)?.time !== time) samples.push({ time, travel });
-  if (samples.length > 900) samples.shift();
-  showMotion(stroke, samples);
+  if (!stroke.time) clear();
+  sample(stroke);
+  showMotion(stroke);
+  plot();
 }
-
 function tick(now) {
-  if (last !== undefined) stroke.advance(Math.min(0.05, (now - last) / 1000));
-  last = now;
+  clock.tick(now, stroke, sample);
   draw();
   if (stroke.status === "Running") frame = requestAnimationFrame(tick);
 }
-
 function configure(input) {
   // Validate before replacing an active run.
   stroke = new Stroke(input, mode.value);
@@ -39,7 +36,13 @@ function applySetup(data) {
     document.getElementById("controls"),
     data.settings,
     (key, value) => {
-      configure({ ...stroke.input, [key]: value });
+      const next = { ...stroke.input, [key]: value };
+      if (["bore", "rod", "stroke"].includes(key)) configure(next);
+      else {
+        stroke.tune(next);
+        showParameters(stroke);
+        draw();
+      }
     },
     (key, range) => {
       Object.assign(data.settings[key], range);
@@ -56,7 +59,7 @@ mode.onchange = () => {
 document.getElementById("animate").onclick = () => {
   cancelAnimationFrame(frame);
   stroke.run();
-  last = undefined;
+  clock.reset();
   draw();
   if (stroke.status === "Running") frame = requestAnimationFrame(tick);
 };

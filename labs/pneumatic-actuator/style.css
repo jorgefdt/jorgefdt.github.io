@@ -328,3 +328,22 @@ summary {
     margin-left: auto;
   }
 }
+.plot-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.plot-tools > * {
+  flex: 1;
+  min-width: 0;
+}
+#trace {
+  height: 160px;
+  touch-action: pan-y;
+}
+#cursor {
+  display: block;
+  min-height: 32px;
+  color: #bceaff;
+  font-size: 14px;
+}

@@ -57,35 +57,8 @@ function cylinder(p, travel, extend) {
   });
   attr("goal", { d: `M${goal} ${y - 6}v${h + 12}` });
 }
-export function showMotion(
-  { input, travel, direction, time, status },
-  history,
-) {
+export function showMotion({ input, travel, direction, time, status }) {
   cylinder(input, travel, direction === "extend");
   element("live").textContent =
     `Time: ${time.toFixed(1)} s · Travel: ${format(travel * input.stroke)} / ${input.stroke} mm · ${status}`;
-  const canvas = element("trace");
-  const g = canvas.getContext("2d");
-  const { width, height } = canvas;
-  g.clearRect(0, 0, width, height);
-  function line(y, color) {
-    g.strokeStyle = color;
-    g.beginPath();
-    g.moveTo(0, y);
-    g.lineTo(width, y);
-    g.stroke();
-  }
-  for (let i = 0; i <= 4; i++) line((i * height) / 4, "#52647b");
-  line(height * (1 - input.target / 100), "#f59e0b");
-  g.strokeStyle = "#38bdf8";
-  g.lineWidth = 2;
-  g.beginPath();
-  const start = history[0].time;
-  for (const sample of history) {
-    g.lineTo(
-      (width * (sample.time - start)) / (time - start || 1),
-      height * (1 - sample.travel),
-    );
-  }
-  g.stroke();
 }

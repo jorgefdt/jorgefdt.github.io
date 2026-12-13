@@ -48,6 +48,14 @@ export class Stroke {
     this.rewind();
   }
 
+  tune(input) {
+    const metrics = calculate(input, this.direction);
+    this.input = Object.freeze({ ...input });
+    this.metrics = metrics;
+    if (this.status === "Running" && this.warning) this.status = "Stalled";
+    if (this.status === "Complete") this.status = "Paused";
+  }
+
   rewind() {
     this.time = this.travel = this.velocity = 0;
     this.status = "Ready";
@@ -67,7 +75,7 @@ export class Stroke {
     if (this.status === "Complete") this.rewind();
     this.status = this.warning
       ? "Stalled"
-      : this.input.target
+      : this.input.target || this.travel
         ? "Running"
         : "Complete";
   }
@@ -92,7 +100,7 @@ export class Stroke {
       this.time += dt;
       seconds -= dt;
       if (
-        Math.abs(target / 100 - this.travel) < (0.001 * target) / 100 &&
+        Math.abs(target / 100 - this.travel) < 0.001 &&
         Math.abs(this.velocity) < Math.min(0.001, limit * 0.01)
       ) {
         this.status = "Complete";

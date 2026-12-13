@@ -10,7 +10,7 @@
   <body>
     <main>
       <h1>Pneumatic actuator lab</h1>
-      <small>Release v2.3.0 · 2026-12-12</small>
+      <small>Release v2.4.0 · 2026-12-12</small>
       <p>Position control · Double-acting cylinder</p>
       <section>
         <div class="sim">
@@ -104,13 +104,20 @@
               <small>Equivalent force</small><strong id="kg"></strong>
             </div>
           </div>
+          <div class="plot-tools">
+            <select id="signal" aria-label="Signal">
+              <option value="position">Travel (mm)</option>
+              <option value="speed">Velocity (mm/s)</option></select
+            ><button id="pin">Pin run</button>
+          </div>
           <canvas
             id="trace"
             width="600"
             height="130"
             aria-label="Travel history"
           ></canvas
-          ><small>Travel history · blue: actual position · amber: target</small>
+          ><small>Blue · actual　Amber · target　Purple · pinned</small
+          ><output id="cursor">Drag on the plot to inspect samples.</output>
           <details>
             <summary>Formula inspector</summary>
             <pre id="formula"></pre>
@@ -129,7 +136,8 @@
           </select>
           <p>
             Type a value to expand its slider automatically. Open Range to
-            adjust the bounds and step. Parameter changes rewind the stroke.
+            adjust the bounds and step. Only direction, geometry and setup
+            changes rewind the stroke.
           </p>
           <details id="setups">
             <summary>Saved setups</summary>
@@ -161,6 +169,7 @@
       </p>
       <details>
         <summary>Release history</summary>
+        <p>v2.4.0 — Live tuning, fixed-step clock and touch telemetry.</p>
         <p>v2.3.0 — Phone-first controls and dimensioned cylinder view.</p>
         <p>v2.2.0 — Saved setups and portable JSON configurations.</p>
         <p>

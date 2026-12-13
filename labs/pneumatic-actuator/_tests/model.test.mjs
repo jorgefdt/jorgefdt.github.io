@@ -52,3 +52,17 @@ test("pause, rewind, partial target and replay", () => {
   assert.equal(s.time, 0);
   assert.equal(s.travel, 0);
 });
+import { Clock } from "../clock.js";
+test("live tuning retains position and integration is refresh independent", () => {
+  function simulate(hz) {
+    const s = make(),
+      clock = new Clock();
+    s.run();
+    for (let i = 0; i <= hz; i++) clock.tick((i * 1000) / hz, s, () => {});
+    const pos = s.travel;
+    s.tune({ ...s.input, target: 70 });
+    assert.equal(s.travel, pos);
+    return pos;
+  }
+  assert.equal(simulate(60), simulate(120));
+});
